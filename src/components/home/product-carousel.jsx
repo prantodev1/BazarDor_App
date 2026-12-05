@@ -1,24 +1,36 @@
 import { FlatList, StyleSheet, View } from 'react-native';
 
+import { ProductCard } from '@/components/products';
 import { AppCard, AppText } from '@/components/ui';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
-import { ProductCard } from './product-card';
 import { SectionHeader } from './section-header';
 
 /**
  * Horizontal real-product carousel.
  *
  * The Home screen passes a neutral title ("নিত্যপ্রয়োজনীয় পণ্য") because the
- * API has no popularity field.
+ * API has no popularity field. Cards reuse the shared product card and open
+ * the product details route; "সব দেখুন" opens the full listing.
  */
-export function ProductCarousel({ title, subtitle, products }) {
+export function ProductCarousel({
+  title,
+  subtitle,
+  products,
+  onSeeAll,
+  onSelectProduct,
+}) {
   const { theme } = useAppTheme();
 
   return (
     <View style={{ marginTop: theme.layout.sectionGap }}>
       <View style={{ paddingHorizontal: theme.layout.screenPadding }}>
-        <SectionHeader title={title} subtitle={subtitle} />
+        <SectionHeader
+          title={title}
+          subtitle={subtitle}
+          actionLabel={onSeeAll ? 'সব দেখুন' : undefined}
+          onAction={onSeeAll}
+        />
       </View>
 
       {products.length > 0 ? (
@@ -39,7 +51,15 @@ export function ProductCarousel({ title, subtitle, products }) {
               gap: theme.spacing.md,
             },
           ]}
-          renderItem={({ item }) => <ProductCard product={item} />}
+          renderItem={({ item }) => (
+            <ProductCard
+              product={item}
+              variant="compact"
+              onPress={
+                onSelectProduct ? () => onSelectProduct(item) : undefined
+              }
+            />
+          )}
         />
       ) : (
         <View

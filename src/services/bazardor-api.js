@@ -34,6 +34,8 @@ export class BazarDorApiError extends Error {
     super(message);
     this.name = 'BazarDorApiError';
     this.cause = options.cause;
+    this.code = options.code ?? null;
+    this.status = options.status ?? null;
   }
 }
 
@@ -76,7 +78,8 @@ async function requestJson(path, { signal, timeoutMs = REQUEST_TIMEOUT_MS } = {}
 
     if (!response.ok) {
       throw new BazarDorApiError(
-        `সার্ভার থেকে ${toBengaliDigits(response.status)} কোড পাওয়া গেছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।`
+        `সার্ভার থেকে ${toBengaliDigits(response.status)} কোড পাওয়া গেছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।`,
+        { status: response.status }
       );
     }
 
@@ -244,9 +247,7 @@ export async function fetchCategories({ signal } = {}) {
   return payload.map(normalizeCategory).filter(Boolean);
 }
 
-export async function fetchProducts({ signal } = {}) {
-  const payload = await requestJson('/products', { signal });
-
+function normalizeProductList(payload) {
   if (!Array.isArray(payload)) {
     throw new BazarDorApiError(
       'পণ্যের তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।'
@@ -254,6 +255,111 @@ export async function fetchProducts({ signal } = {}) {
   }
 
   return payload.map(normalizeProduct).filter(Boolean);
+}
+
+export async function fetchProducts({ signal } = {}) {
+  const payload = await requestJson('/products', { signal });
+
+  return normalizeProductList(payload);
+}
+
+/**
+ * Real category filtering, verified against the live API:
+ *   GET /products?category=chal
+ *
+ * The backend returns an empty array when unknown query parameters are added,
+ * so this request intentionally sends `category` and nothing else.
+ */
+export async function fetchProductsByCategory(category, { signal } = {}) {
+  const slug = typeof category === 'string' ? category.trim() : '';
+
+  if (!slug) {
+    throw new BazarDorApiError('ক্যাটাগরির নাম পাওয়া যায়নি। আবার চেষ্টা করুন।');
+  }
+
+  const payload = await requestJson(
+    `/products?category=${encodeURIComponent(slug)}`,
+    { signal }
+  );
+
+  return normalizeProductList(payload);
+}
+
+/**
+ * Single-product endpoint, verified against the live API:
+ *   GET /products/1 -> { id, slug, nameBn, ... }
+ *   GET /products/999 -> 404 { error: "Not found" }
+ */
+export async function fetchProductById(id, { signal } = {}) {
+  const normalizedId = typeof id === 'string' ? id.trim() : id;
+
+  if (normalizedId === null || normalizedId === undefined || normalizedId === '') {
+    throw new BazarDorApiError('পণ্যটি পাওয়া যায়নি।', { code: 'not_found' });
+  }
+
+  try {
+    const payload = await requestJson(
+      `/products/${encodeURIComponent(String(normalizedId))}`,
+      { signal }
+    );
+    const product = normalizeProduct(payload);
+
+    if (!product) {
+      throw new BazarDorApiError(
+        'পণ্যের তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।'
+      );
+    }
+
+    return product;
+  } catch (error) {
+    if (error instanceof BazarDorApiError && error.status === 404) {
+      throw new BazarDorApiError('পণ্যটি পাওয়া যায়নি।', {
+        cause: error,
+        code: 'not_found',
+      });
+    }
+
+    throw error;
+  }
+}
+
+/**
+ * Category metadata for deep links (when navigation did not pass a name):
+ *   GET /categories/chal -> { id, slug, nameBn, icon }
+ */
+export async function fetchCategoryBySlug(slug, { signal } = {}) {
+  const normalizedSlug = typeof slug === 'string' ? slug.trim() : slug;
+
+  if (!normalizedSlug) {
+    throw new BazarDorApiError('ক্যাটাগরিটি পাওয়া যায়নি।', {
+      code: 'not_found',
+    });
+  }
+
+  try {
+    const payload = await requestJson(
+      `/categories/${encodeURIComponent(String(normalizedSlug))}`,
+      { signal }
+    );
+    const category = normalizeCategory(payload);
+
+    if (!category) {
+      throw new BazarDorApiError(
+        'ক্যাটাগরির তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।'
+      );
+    }
+
+    return category;
+  } catch (error) {
+    if (error instanceof BazarDorApiError && error.status === 404) {
+      throw new BazarDorApiError('ক্যাটাগরিটি পাওয়া যায়নি।', {
+        cause: error,
+        code: 'not_found',
+      });
+    }
+
+    throw error;
+  }
 }
 
 /**

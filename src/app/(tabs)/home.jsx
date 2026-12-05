@@ -78,6 +78,21 @@ export default function HomeScreen() {
     });
   }, []);
 
+  const handleSeeAllProducts = useCallback(() => {
+    router.push('/products');
+  }, []);
+
+  const handleSelectProduct = useCallback((product) => {
+    if (product?.id === null || product?.id === undefined) {
+      return;
+    }
+
+    router.push({
+      pathname: '/product/[id]',
+      params: { id: String(product.id) },
+    });
+  }, []);
+
   const noticeStyle = {
     marginHorizontal: theme.layout.screenPadding,
     marginTop: theme.spacing.md,
@@ -164,6 +179,8 @@ export default function HomeScreen() {
               title="নিত্যপ্রয়োজনীয় পণ্য"
               subtitle="প্রতিটি ক্যাটাগরি থেকে একটি করে পণ্য"
               products={essentialProducts}
+              onSeeAll={handleSeeAllProducts}
+              onSelectProduct={handleSelectProduct}
             />
           </>
         ) : null}

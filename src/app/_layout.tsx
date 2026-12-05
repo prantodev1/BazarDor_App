@@ -81,6 +81,14 @@ function RootNavigation() {
           name="category/[id]"
           options={{ animation: 'slide_from_right' }}
         />
+        <Stack.Screen
+          name="products"
+          options={{ animation: 'slide_from_right' }}
+        />
+        <Stack.Screen
+          name="product/[id]"
+          options={{ animation: 'slide_from_right' }}
+        />
       </Stack>
     </NavigationThemeProvider>
   );
