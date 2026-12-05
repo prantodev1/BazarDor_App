@@ -1,32 +1,74 @@
-import { NativeTabs } from 'expo-router/native-tabs';
-import { useColorScheme } from 'react-native';
+import type { Href } from 'expo-router';
+import { Tabs, TabList, TabSlot, TabTrigger } from 'expo-router/ui';
 
-import { Colors } from '@/constants/theme';
+import {
+  BottomTabBar,
+  BottomTabButton,
+} from '@/components/navigation/bottom-tab-bar';
+
+/**
+ * Four Bengali bottom tabs.
+ *
+ * We use the headless `expo-router/ui` tabs on every platform so the same
+ * design, labels and safe-area handling apply on Android, iOS and web. The tab
+ * bar is rendered below the screen content (not as an absolute overlay), which
+ * keeps screens free of covered headers and bottom actions.
+ */
+const TABS = [
+  {
+    name: 'home',
+    href: '/home',
+    label: 'হোম',
+    icon: { ios: 'house.fill', android: 'home', web: 'home' },
+    fallbackIcon: '🏠',
+  },
+  {
+    name: 'categories',
+    href: '/categories',
+    label: 'ক্যাটাগরি',
+    icon: { ios: 'square.grid.2x2.fill', android: 'grid_view', web: 'grid_view' },
+    fallbackIcon: '🗂️',
+  },
+  {
+    name: 'favorites',
+    href: '/favorites',
+    label: 'পছন্দের তালিকা',
+    icon: { ios: 'heart.fill', android: 'favorite', web: 'favorite' },
+    fallbackIcon: '❤️',
+  },
+  {
+    name: 'profile',
+    href: '/profile',
+    label: 'প্রোফাইল',
+    icon: { ios: 'person.fill', android: 'person', web: 'person' },
+    fallbackIcon: '👤',
+  },
+] satisfies {
+  name: string;
+  href: Href;
+  label: string;
+  icon: { ios: string; android: string; web: string };
+  fallbackIcon: string;
+}[];
 
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
-
   return (
-    <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
-      <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/home.png')}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
+    <Tabs>
+      <TabSlot />
 
-      <NativeTabs.Trigger name="explore">
-        <NativeTabs.Trigger.Label>Explore</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/explore.png')}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
-    </NativeTabs>
+      <TabList asChild>
+        <BottomTabBar>
+          {TABS.map((tab) => (
+            <TabTrigger key={tab.name} name={tab.name} href={tab.href} asChild>
+              <BottomTabButton
+                label={tab.label}
+                icon={tab.icon}
+                fallbackIcon={tab.fallbackIcon}
+              />
+            </TabTrigger>
+          ))}
+        </BottomTabBar>
+      </TabList>
+    </Tabs>
   );
 }

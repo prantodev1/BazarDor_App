@@ -1,0 +1,97 @@
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { AppInput } from '@/components/ui';
+import { useAppTheme } from '@/providers/ThemeProvider';
+
+/**
+ * HomeSearchBar
+ *
+ * Prominent search field prepared for Phase 07. It only manages the text and
+ * the clear action; submitting shows an honest "coming later" note in the Home
+ * screen instead of navigating to a non-existent search route.
+ */
+export function HomeSearchBar({ value, onChangeText, onSubmit }) {
+  const { theme } = useAppTheme();
+
+  const handleClear = () => {
+    onChangeText?.('');
+  };
+
+  return (
+    <View
+      style={[
+        styles.root,
+        {
+          paddingHorizontal: theme.layout.screenPadding,
+          marginTop: theme.spacing.lg,
+        },
+      ]}>
+      <AppInput
+        value={value}
+        onChangeText={onChangeText}
+        placeholder="পণ্য খুঁজুন..."
+        accessibilityLabel="পণ্য খুঁজুন"
+        leftIcon={
+          <Text
+            allowFontScaling={false}
+            accessible={false}
+            importantForAccessibility="no"
+            style={styles.icon}>
+            🔍
+          </Text>
+        }
+        rightIcon={
+          value ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="সার্চ বাতিল করুন"
+              onPress={handleClear}
+              hitSlop={10}
+              style={({ pressed }) => [
+                styles.clearButton,
+                {
+                  backgroundColor: theme.colors.surfaceSecondary,
+                  borderRadius: theme.radius.full,
+                  opacity: pressed ? 0.65 : 1,
+                },
+              ]}>
+              <Text
+                allowFontScaling={false}
+                style={[styles.clearIcon, { color: theme.colors.textSecondary }]}>
+                ✕
+              </Text>
+            </Pressable>
+          ) : null
+        }
+        returnKeyType="search"
+        onSubmitEditing={() => onSubmit?.()}
+        autoCapitalize="none"
+        autoCorrect={false}
+        inputStyle={styles.input}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: {
+    width: '100%',
+  },
+  input: {
+    fontSize: 16,
+  },
+  icon: {
+    fontSize: 16,
+  },
+  clearButton: {
+    width: 28,
+    height: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  clearIcon: {
+    fontSize: 13,
+    lineHeight: 16,
+    textAlign: 'center',
+  },
+});

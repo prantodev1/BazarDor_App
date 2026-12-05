@@ -1,0 +1,301 @@
+/**
+ * Bazar Dor API client.
+ *
+ * Base URL is verified against the live website:
+ *   https://openapi.programming-hero.com/api/bazardor
+ *
+ * Both endpoints return bare JSON arrays (no `{ data }` wrapper):
+ *   GET /categories -> [{ id, slug, nameBn, icon }]
+ *   GET /products   -> [{ id, slug, nameBn, category, ... }]
+ *
+ * Keep this file free of React so it can be tested/reused independently.
+ */
+
+import { toBengaliDigits } from '@/lib/format';
+
+export const DEFAULT_API_BASE_URL =
+  'https://openapi.programming-hero.com/api/bazardor';
+
+const configuredBaseUrl =
+  typeof process !== 'undefined'
+    ? process.env?.EXPO_PUBLIC_BAZARDOR_API_URL
+    : undefined;
+
+export const API_BASE_URL = (
+  configuredBaseUrl?.trim() || DEFAULT_API_BASE_URL
+).replace(/\/+$/, '');
+
+const REQUEST_TIMEOUT_MS = 15000;
+const CATALOG_CACHE_TTL_MS = 60 * 1000;
+
+/** Error with a Bengali, user-safe message. */
+export class BazarDorApiError extends Error {
+  constructor(message, options = {}) {
+    super(message);
+    this.name = 'BazarDorApiError';
+    this.cause = options.cause;
+  }
+}
+
+function createAbortError() {
+  const error = new Error('Request aborted');
+  error.name = 'AbortError';
+
+  return error;
+}
+
+/**
+ * Fetch JSON with a timeout that can also be cancelled by the caller.
+ * Caller aborts surface as `AbortError` so hooks can ignore them.
+ */
+async function requestJson(path, { signal, timeoutMs = REQUEST_TIMEOUT_MS } = {}) {
+  const controller = new AbortController();
+  let timedOut = false;
+
+  const abortFromCaller = () => controller.abort();
+
+  if (signal) {
+    if (signal.aborted) {
+      controller.abort();
+    } else {
+      signal.addEventListener('abort', abortFromCaller, { once: true });
+    }
+  }
+
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+
+  try {
+    const response = await fetch(`${API_BASE_URL}${path}`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      throw new BazarDorApiError(
+        `সার্ভার থেকে ${toBengaliDigits(response.status)} কোড পাওয়া গেছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।`
+      );
+    }
+
+    try {
+      return await response.json();
+    } catch (error) {
+      throw new BazarDorApiError(
+        'সার্ভার থেকে সঠিক ডেটা পাওয়া যায়নি। আবার চেষ্টা করুন।',
+        { cause: error }
+      );
+    }
+  } catch (error) {
+    if (error instanceof BazarDorApiError) {
+      throw error;
+    }
+
+    if (signal?.aborted) {
+      throw createAbortError();
+    }
+
+    if (timedOut) {
+      throw new BazarDorApiError(
+        'সার্ভারে পৌঁছাতে বেশি সময় লাগছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।',
+        { cause: error }
+      );
+    }
+
+    throw new BazarDorApiError(
+      'ইন্টারনেট সংযোগ পাওয়া যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।',
+      { cause: error }
+    );
+  } finally {
+    clearTimeout(timer);
+
+    if (signal) {
+      signal.removeEventListener('abort', abortFromCaller);
+    }
+  }
+}
+
+function toFiniteNumber(value) {
+  const numeric = typeof value === 'number' ? value : Number(value);
+
+  return Number.isFinite(numeric) ? numeric : null;
+}
+
+function normalizeCategory(rawCategory) {
+  if (!rawCategory || typeof rawCategory !== 'object') {
+    return null;
+  }
+
+  const slug =
+    typeof rawCategory.slug === 'string' && rawCategory.slug
+      ? rawCategory.slug
+      : typeof rawCategory.id === 'string'
+        ? rawCategory.id
+        : null;
+
+  const nameBn =
+    typeof rawCategory.nameBn === 'string' && rawCategory.nameBn
+      ? rawCategory.nameBn
+      : null;
+
+  if (!slug || !nameBn) {
+    return null;
+  }
+
+  return {
+    id: rawCategory.id ?? slug,
+    slug,
+    nameBn,
+    icon:
+      typeof rawCategory.icon === 'string' && rawCategory.icon
+        ? rawCategory.icon
+        : '🛒',
+  };
+}
+
+function normalizeChange(rawChange) {
+  if (!rawChange || typeof rawChange !== 'object') {
+    return null;
+  }
+
+  const direction = rawChange.dir;
+  const pct = toFiniteNumber(rawChange.pct);
+
+  if (!['up', 'down', 'flat'].includes(direction) || pct === null) {
+    return null;
+  }
+
+  return { dir: direction, pct };
+}
+
+function normalizeMarkets(rawMarkets) {
+  if (!Array.isArray(rawMarkets)) {
+    return [];
+  }
+
+  return rawMarkets
+    .filter(
+      (market) =>
+        market && typeof market === 'object' && typeof market.market === 'string'
+    )
+    .map((market) => ({
+      market: market.market,
+      division: typeof market.division === 'string' ? market.division : '',
+      min: toFiniteNumber(market.min),
+      max: toFiniteNumber(market.max),
+    }));
+}
+
+function normalizeProduct(rawProduct) {
+  if (!rawProduct || typeof rawProduct !== 'object') {
+    return null;
+  }
+
+  const id = rawProduct.id ?? rawProduct.slug;
+
+  if (id === null || id === undefined || !rawProduct.nameBn) {
+    return null;
+  }
+
+  return {
+    id,
+    slug:
+      typeof rawProduct.slug === 'string' && rawProduct.slug
+        ? rawProduct.slug
+        : String(id),
+    nameBn: rawProduct.nameBn,
+    category:
+      typeof rawProduct.category === 'string' ? rawProduct.category : '',
+    categoryNameBn:
+      typeof rawProduct.categoryNameBn === 'string'
+        ? rawProduct.categoryNameBn
+        : '',
+    categoryIcon:
+      typeof rawProduct.categoryIcon === 'string'
+        ? rawProduct.categoryIcon
+        : '',
+    image:
+      typeof rawProduct.image === 'string' && rawProduct.image
+        ? rawProduct.image
+        : typeof rawProduct.categoryIcon === 'string'
+          ? rawProduct.categoryIcon
+          : '🛒',
+    unit: typeof rawProduct.unit === 'string' ? rawProduct.unit : '',
+    today: toFiniteNumber(rawProduct.today),
+    yesterday: toFiniteNumber(rawProduct.yesterday),
+    lastWeek: toFiniteNumber(rawProduct.lastWeek),
+    lastMonth: toFiniteNumber(rawProduct.lastMonth),
+    change: normalizeChange(rawProduct.change),
+    markets: normalizeMarkets(rawProduct.markets),
+  };
+}
+
+export async function fetchCategories({ signal } = {}) {
+  const payload = await requestJson('/categories', { signal });
+
+  if (!Array.isArray(payload)) {
+    throw new BazarDorApiError(
+      'ক্যাটাগরির তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।'
+    );
+  }
+
+  return payload.map(normalizeCategory).filter(Boolean);
+}
+
+export async function fetchProducts({ signal } = {}) {
+  const payload = await requestJson('/products', { signal });
+
+  if (!Array.isArray(payload)) {
+    throw new BazarDorApiError(
+      'পণ্যের তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।'
+    );
+  }
+
+  return payload.map(normalizeProduct).filter(Boolean);
+}
+
+/**
+ * In-memory, short-lived cache for the shared catalog payload.
+ *
+ * Home and Categories both need the same `/categories` + `/products` pair, so
+ * one cache serves both tabs. It prevents duplicate requests when a screen
+ * mounts twice (dev fast-refresh / StrictMode), when the user switches tabs, or
+ * when they return within a minute. Pull-to-refresh passes `force: true`.
+ */
+let catalogCache = null;
+
+export async function fetchCatalogData({ signal, force = false } = {}) {
+  if (
+    !force &&
+    catalogCache &&
+    Date.now() - catalogCache.cachedAt < CATALOG_CACHE_TTL_MS
+  ) {
+    return catalogCache.data;
+  }
+
+  const [categories, products] = await Promise.all([
+    fetchCategories({ signal }),
+    fetchProducts({ signal }),
+  ]);
+
+  const data = {
+    categories,
+    products,
+    fetchedAt: Date.now(),
+  };
+
+  catalogCache = { data, cachedAt: Date.now() };
+
+  return data;
+}
+
+/** Test/dev helper: forget the cached catalog payload. */
+export function clearCatalogCache() {
+  catalogCache = null;
+}
+
+/* Phase 04 compatibility aliases. */
+export const fetchHomeData = fetchCatalogData;
+export const clearHomeDataCache = clearCatalogCache;

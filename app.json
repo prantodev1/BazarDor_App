@@ -1,16 +1,21 @@
 {
   "expo": {
-    "name": "bazar-dor-mobile",
-    "slug": "bazar-dor-mobile",
+    "name": "Bazar Dor",
+    "slug": "bazar-dor",
+    "description": "আজকের বাজারের দাম এক নজরে।",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "bazardormobile",
+    "scheme": "bazardor",
     "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F1F6F1",
+    "primaryColor": "#15803D",
     "ios": {
+      "bundleIdentifier": "com.prantodev.bazardor",
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.prantodev.bazardor",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -21,16 +26,19 @@
     },
     "web": {
       "output": "server",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "lang": "bn",
+      "name": "Bazar Dor",
+      "shortName": "BazarDor",
+      "themeColor": "#15803D",
+      "backgroundColor": "#F1F6F1"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#F1F6F1"
         }
       ]
     ],
