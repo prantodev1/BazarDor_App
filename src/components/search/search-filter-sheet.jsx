@@ -117,7 +117,7 @@ export function SearchFilterSheet({
                 variant="heading3"
                 color="textPrimary"
                 accessibilityRole="header">
-                ফিল্টার
+                {t('ফিল্টার')}
               </AppText>
 
               <Pressable
@@ -153,7 +153,7 @@ export function SearchFilterSheet({
                 variant="bodySmall"
                 color="textSecondary"
                 style={{ fontFamily: theme.fonts.semibold }}>
-                ক্যাটাগরি
+                {t('ক্যাটাগরি')}
               </AppText>
 
               <View
@@ -162,7 +162,7 @@ export function SearchFilterSheet({
                   { marginTop: theme.spacing.sm, gap: theme.spacing.sm },
                 ]}>
                 <CategoryChip
-                  label="সব"
+                  label={t('সব')}
                   count={null}
                   selected={category === 'all'}
                   onPress={() => setCategory('all')}
@@ -186,7 +186,7 @@ export function SearchFilterSheet({
                   marginTop: theme.spacing.xl,
                   fontFamily: theme.fonts.semibold,
                 }}>
-                দামের সীমা
+                {t('দামের সীমা')}
               </AppText>
 
               <View
@@ -195,29 +195,29 @@ export function SearchFilterSheet({
                   { marginTop: theme.spacing.sm, gap: theme.spacing.md },
                 ]}>
                 <AppInput
-                  label="সর্বনিম্ন দাম"
+                  label={t('সর্বনিম্ন দাম')}
                   value={minText}
                   onChangeText={(value) => {
                     setMinText(value);
                     setError('');
                   }}
-                  placeholder="যেমন ৫০"
+                  placeholder={t('যেমন ৫০')}
                   keyboardType="numeric"
                   returnKeyType="next"
-                  accessibilityLabel="সর্বনিম্ন দাম"
+                  accessibilityLabel={t('সর্বনিম্ন দাম')}
                   style={styles.priceInput}
                 />
                 <AppInput
-                  label="সর্বোচ্চ দাম"
+                  label={t('সর্বোচ্চ দাম')}
                   value={maxText}
                   onChangeText={(value) => {
                     setMaxText(value);
                     setError('');
                   }}
-                  placeholder="যেমন ৫০০"
+                  placeholder={t('যেমন ৫০০')}
                   keyboardType="numeric"
                   returnKeyType="done"
-                  accessibilityLabel="সর্বোচ্চ দাম"
+                  accessibilityLabel={t('সর্বোচ্চ দাম')}
                   style={styles.priceInput}
                 />
               </View>
@@ -235,8 +235,7 @@ export function SearchFilterSheet({
                   variant="caption"
                   color="textMuted"
                   style={{ marginTop: theme.spacing.sm }}>
-                  ফাঁকা রাখলে দামের সীমা প্রয়োগ হবে না। বাংলা বা ইংরেজি সংখ্যা
-                  দুটোই লিখতে পারেন।
+                  {t('ফাঁকা রাখলে দামের সীমা প্রয়োগ হবে না। বাংলা বা ইংরেজি সংখ্যা দুটোই লিখতে পারেন।')}
                 </AppText>
               )}
 
@@ -246,13 +245,13 @@ export function SearchFilterSheet({
                   { marginTop: theme.spacing.xl, gap: theme.spacing.sm },
                 ]}>
                 <AppButton
-                  label="রিসেট"
+                  label={t('রিসেট')}
                   variant="ghost"
                   onPress={handleReset}
                   style={styles.actionButton}
                 />
                 <AppButton
-                  label="প্রয়োগ করুন"
+                  label={t('প্রয়োগ করুন')}
                   onPress={handleApply}
                   style={styles.actionButton}
                 />
@@ -266,8 +265,7 @@ export function SearchFilterSheet({
                   backgroundColor: theme.colors.surfaceSecondary,
                 }}>
                 <AppText variant="caption" color="textMuted">
-                  ফিল্টারগুলো বর্তমানে লোড করা বাস্তব পণ্যের তথ্যের ওপর কাজ করে।
-                  ইন্টারনেট বন্ধ থাকলে আগের লোড করা তালিকা ব্যবহার হবে।
+                  {t('ফিল্টারগুলো বর্তমানে লোড করা বাস্তব পণ্যের তথ্যের ওপর কাজ করে। ইন্টারনেট বন্ধ থাকলে আগের লোড করা তালিকা ব্যবহার হবে।')}
                 </AppText>
               </AppCard>
             </ScrollView>

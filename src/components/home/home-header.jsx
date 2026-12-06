@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { AppText } from '@/components/ui';
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 /**
@@ -12,6 +13,7 @@ import { useAppTheme } from '@/providers/ThemeProvider';
  */
 export function HomeHeader() {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
 
   return (
     <View
@@ -30,7 +32,7 @@ export function HomeHeader() {
           color="textPrimary"
           numberOfLines={1}
           accessibilityRole="header">
-          বাজার দর
+          {t('বাজার দর')}
         </AppText>
 
         <AppText
@@ -38,7 +40,7 @@ export function HomeHeader() {
           color="textSecondary"
           numberOfLines={1}
           style={{ marginTop: 2 }}>
-          আজকের বাজারদর দেখুন
+          {t('আজকের বাজারদর দেখুন')}
         </AppText>
       </View>
     </View>

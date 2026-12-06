@@ -21,6 +21,7 @@ export function CategoryPreview({
   onSelectCategory,
 }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const counts = getCategoryProductCounts(products);
 
   if (!categories.length) {
@@ -31,8 +32,8 @@ export function CategoryPreview({
     <View style={{ marginTop: theme.layout.sectionGap }}>
       <View style={{ paddingHorizontal: theme.layout.screenPadding }}>
         <SectionHeader
-          title="পণ্যের ক্যাটাগরি"
-          actionLabel="সব দেখুন"
+          title={t('পণ্যের ক্যাটাগরি')}
+          actionLabel={t('সব দেখুন')}
           onAction={onSeeAll}
         />
       </View>

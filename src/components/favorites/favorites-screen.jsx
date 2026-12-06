@@ -82,14 +82,14 @@ export function FavoritesScreen() {
             variant="heading1"
             color="textPrimary"
             accessibilityRole="header">
-            আমার পছন্দের পণ্য
+            {t('আমার পছন্দের পণ্য')}
           </AppText>
 
           <AppText
             variant="bodyMedium"
             color="textSecondary"
             style={{ marginTop: theme.spacing.xs }}>
-            দাম বদলালেও আপনার পছন্দের পণ্য এখানেই থাকবে
+            {t('দাম বদলালেও আপনার পছন্দের পণ্য এখানেই থাকবে')}
           </AppText>
 
           {hydrated && favoriteIds.length > 0 ? (
@@ -109,8 +109,7 @@ export function FavoritesScreen() {
               color="warning"
               style={{ marginTop: theme.spacing.sm }}
               accessibilityLiveRegion="polite">
-              পছন্দের তালিকা ডিভাইসে সংরক্ষণ করা যাচ্ছে না। এখনকার পরিবর্তনগুলো
-              অ্যাপ বন্ধ হলে হারিয়ে যেতে পারে।
+              {t('পছন্দের তালিকা ডিভাইসে সংরক্ষণ করা যাচ্ছে না। এখনকার পরিবর্তনগুলো অ্যাপ বন্ধ হলে হারিয়ে যেতে পারে।')}
             </AppText>
           ) : null}
         </View>
@@ -118,7 +117,7 @@ export function FavoritesScreen() {
         {showEmpty ? (
           <EmptyFavorites />
         ) : waitingForCatalog ? (
-          <LoadingIndicator fullScreen label="পছন্দের পণ্য লোড হচ্ছে..." />
+          <LoadingIndicator fullScreen label={t('পছন্দের পণ্য লোড হচ্ছে...')} />
         ) : status === 'error' ? (
           <ProductErrorState
             message={error}
@@ -141,7 +140,7 @@ export function FavoritesScreen() {
                   })}
                 </AppText>
                 <AppButton
-                  label="অনুপলব্ধ পণ্য সরান"
+                  label={t('অনুপলব্ধ পণ্য সরান')}
                   variant="ghost"
                   size="sm"
                   onPress={handleRemoveMissing}
@@ -270,6 +269,7 @@ function FavoriteRow({ product, onOpen }) {
 
 function EmptyFavorites() {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
 
   return (
     <View
@@ -286,15 +286,14 @@ function EmptyFavorites() {
           color="textPrimary"
           align="center"
           style={{ marginTop: theme.spacing.sm }}>
-          এখনো কোনো পণ্য পছন্দের তালিকায় যোগ করেননি।
+          {t('এখনো কোনো পণ্য পছন্দের তালিকায় যোগ করেননি।')}
         </AppText>
         <AppText
           variant="bodySmall"
           color="textSecondary"
           align="center"
           style={{ marginTop: theme.spacing.sm }}>
-          হোম, ক্যাটাগরি বা পণ্যের বিস্তারিত পাতায় ♥ চাপ দিয়ে পছন্দের তালিকায়
-          যোগ করুন।
+          {t('হোম, ক্যাটাগরি বা পণ্যের বিস্তারিত পাতায় ♥ চাপ দিয়ে পছন্দের তালিকায় যোগ করুন।')}
         </AppText>
       </AppCard>
     </View>

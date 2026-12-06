@@ -7,8 +7,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { MenuRow } from '@/components/profile/menu-row';
-import { AppCard, AppText } from '@/components/ui';
+import { AppButton, AppCard, AppText } from '@/components/ui';
 import { useTranslation } from '@/i18n';
+import { useAuth } from '@/providers/AuthProvider';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 export const WEBSITE_URL = 'https://my-bazardor-app.vercel.app/';
@@ -21,14 +22,22 @@ export function getAppVersion() {
 /**
  * Profile tab.
  *
- * There is deliberately no fake account or user data. The screen only presents
- * verified app information, real navigation targets and the project website.
+ * Account state comes only from the real auth backend (AuthProvider). Until
+ * an auth backend is configured the screen says so honestly and offers the
+ * login/register routes, which explain the same — no on-device fake user.
  */
 export function ProfileScreen() {
   const { theme } = useAppTheme();
   const { t } = useTranslation();
+  const { status, user, configured, busy, error, logout } = useAuth();
   const router = useRouter();
   const version = getAppVersion();
+
+  const handleLogout = useCallback(async () => {
+    // Clearing the session flips AuthProvider to "guest"; the root
+    // auth gate in _layout then redirects to /login automatically.
+    await logout();
+  }, [logout]);
 
   const openUrl = useCallback(async (url) => {
     try {
@@ -58,14 +67,14 @@ export function ProfileScreen() {
             variant="heading1"
             color="textPrimary"
             accessibilityRole="header">
-            প্রোফাইল
+            {t('প্রোফাইল')}
           </AppText>
 
           <AppText
             variant="bodyMedium"
             color="textSecondary"
             style={{ marginTop: theme.spacing.xs }}>
-            অ্যাপের তথ্য ও পছন্দসমূহ
+            {t('অ্যাপের তথ্য ও পছন্দসমূহ')}
           </AppText>
 
           <AppCard padding="xl" style={[styles.hero, { marginTop: theme.spacing.lg }]}>
@@ -76,7 +85,7 @@ export function ProfileScreen() {
               color="textPrimary"
               align="center"
               style={{ marginTop: theme.spacing.md }}>
-              বাজার দর
+              {t('বাজার দর')}
             </AppText>
 
             <AppText
@@ -84,7 +93,7 @@ export function ProfileScreen() {
               color="textSecondary"
               align="center"
               style={{ marginTop: theme.spacing.xs }}>
-              প্রতিদিনের বাজারদর, হাতের মুঠোয়
+              {t('প্রতিদিনের বাজারদর, হাতের মুঠোয়')}
             </AppText>
 
             <AppText
@@ -92,8 +101,7 @@ export function ProfileScreen() {
               color="textMuted"
               align="center"
               style={{ marginTop: theme.spacing.md }}>
-              আজকের বাজারের দাম এক নজরে দেখুন, ক্যাটাগরি ও পণ্য খুঁজুন এবং পছন্দের
-              পণ্য এই ডিভাইসে সংরক্ষণ করুন।
+              {t('আজকের বাজারের দাম এক নজরে দেখুন, ক্যাটাগরি ও পণ্য খুঁজুন এবং পছন্দের পণ্য এই ডিভাইসে সংরক্ষণ করুন।')}
             </AppText>
 
             <View
@@ -119,20 +127,101 @@ export function ProfileScreen() {
               marginBottom: theme.spacing.sm,
               fontFamily: theme.fonts.semibold,
             }}>
-            অ্যাপ
+            {t('অ্যাকাউন্ট')}
+          </AppText>
+
+          {status === 'authenticated' && user ? (
+            <AppCard padding="md">
+              <AppText
+                variant="bodyMedium"
+                color="textPrimary"
+                style={{ fontFamily: theme.fonts.semibold }}>
+                {user.name || t('আপনার অ্যাকাউন্ট')}
+              </AppText>
+              {user.email ? (
+                <AppText
+                  variant="bodySmall"
+                  color="textSecondary"
+                  style={{ marginTop: 2 }}>
+                  {user.email}
+                </AppText>
+              ) : null}
+              <AppText
+                variant="caption"
+                color="textMuted"
+                style={{ marginTop: theme.spacing.xs }}>
+                {t('লগইন করা আছে')} · {t('নিরাপদ সেশন')}
+              </AppText>
+              <AppText
+                variant="caption"
+                color="textMuted"
+                style={{ marginTop: 2 }}>
+                {t('টোকেন শুধু ডিভাইসের সুরক্ষিত স্টোরেজে রাখা হয়।')}
+              </AppText>
+              <AppButton
+                label={busy ? t('লগআউট হচ্ছে...') : t('লগআউট করুন')}
+                variant="outline"
+                onPress={handleLogout}
+                loading={busy}
+                disabled={busy}
+                style={{ marginTop: theme.spacing.md }}
+              />
+            </AppCard>
+          ) : (
+            <View style={{ gap: theme.spacing.sm }}>
+              <MenuRow
+                icon="🔐"
+                title={t('লগইন করুন')}
+                subtitle={
+                  configured
+                    ? t('নিরাপদে লগইন করুন')
+                    : t('অতিথি হিসেবে ব্যবহার করছেন')
+                }
+                onPress={() => router.push('/login')}
+              />
+              <MenuRow
+                icon="✨"
+                title={t('নতুন অ্যাকাউন্ট খুলুন')}
+                subtitle={
+                  configured
+                    ? t('অ্যাকাউন্ট তৈরি করুন')
+                    : t('অ্যাকাউন্ট সেবা এখনো কনফিগার করা হয়নি')
+                }
+                onPress={() => router.push('/register')}
+              />
+              {error ? (
+                <AppText
+                  variant="caption"
+                  color="error"
+                  accessibilityLiveRegion="polite">
+                  {error}
+                </AppText>
+              ) : null}
+            </View>
+          )}
+
+          <AppText
+            variant="bodySmall"
+            color="textSecondary"
+            style={{
+              marginTop: theme.layout.sectionGap,
+              marginBottom: theme.spacing.sm,
+              fontFamily: theme.fonts.semibold,
+            }}>
+            {t('অ্যাপ')}
           </AppText>
 
           <View style={{ gap: theme.spacing.sm }}>
             <MenuRow
               icon="⚙"
-              title="সেটিংস"
-              subtitle="থিম, ভাষা ও সার্চ ইতিহাস"
+              title={t('সেটিংস')}
+              subtitle={t('থিম, ভাষা ও সার্চ ইতিহাস')}
               onPress={() => router.push('/settings')}
             />
             <MenuRow
               icon="ℹ"
-              title="অ্যাপ সম্পর্কে"
-              subtitle="সংস্করণ, ডেটা সূত্র ও ডেভেলপার"
+              title={t('অ্যাপ সম্পর্কে')}
+              subtitle={t('সংস্করণ, ডেটা সূত্র ও ডেভেলপার')}
               onPress={() => router.push('/about')}
             />
           </View>
@@ -145,21 +234,21 @@ export function ProfileScreen() {
               marginBottom: theme.spacing.sm,
               fontFamily: theme.fonts.semibold,
             }}>
-            লিংক
+            {t('লিংক')}
           </AppText>
 
           <View style={{ gap: theme.spacing.sm }}>
             <MenuRow
               icon="🌐"
-              title="ওয়েবসাইট"
+              title={t('ওয়েবসাইট')}
               subtitle="my-bazardor-app.vercel.app"
               external
               onPress={() => openUrl(WEBSITE_URL)}
             />
             <MenuRow
               icon="🐙"
-              title="GitHub রিপোজিটরি"
-              subtitle="প্রকল্পের সোর্স কোড"
+              title={t('GitHub রিপোজিটরি')}
+              subtitle={t('প্রকল্পের সোর্স কোড')}
               external
               onPress={() => openUrl(GITHUB_URL)}
             />
@@ -170,7 +259,7 @@ export function ProfileScreen() {
             color="textMuted"
             align="center"
             style={{ marginTop: theme.layout.sectionGap }}>
-            এই অ্যাপে কোনো অ্যাকাউন্ট বা ব্যক্তিগত তথ্য প্রয়োজন হয় না।
+            {t('এই অ্যাপে কোনো অ্যাকাউন্ট বা ব্যক্তিগত তথ্য প্রয়োজন হয় না।')}
           </AppText>
         </View>
       </ScrollView>

@@ -69,7 +69,7 @@ export function ProductDetails({ productId }) {
 
   const header = (
     <ScreenHeader
-      title="পণ্যের বিস্তারিত"
+      title={t('পণ্যের বিস্তারিত')}
       onBack={handleBack}
       right={
         product ? (
@@ -89,7 +89,7 @@ export function ProductDetails({ productId }) {
         edges={['top', 'left', 'right', 'bottom']}
         style={[styles.safeArea, { backgroundColor: theme.colors.background }]}>
         {header}
-        <LoadingIndicator fullScreen label="পণ্য লোড হচ্ছে..." />
+        <LoadingIndicator fullScreen label={t('পণ্য লোড হচ্ছে...')} />
       </SafeAreaView>
     );
   }
@@ -102,9 +102,9 @@ export function ProductDetails({ productId }) {
         {header}
         {errorCode === 'not_found' ? (
           <ProductNotFoundState
-            title="পণ্যটি পাওয়া যায়নি"
-            message="এই পণ্যটি আর পাওয়া যাচ্ছে না। অন্য পণ্য দেখুন।"
-            actionLabel="ফিরে যান"
+            title={t('পণ্যটি পাওয়া যায়নি')}
+            message={t('এই পণ্যটি আর পাওয়া যাচ্ছে না। অন্য পণ্য দেখুন।')}
+            actionLabel={t('ফিরে যান')}
             onAction={handleBack}
           />
         ) : (
@@ -121,9 +121,9 @@ export function ProductDetails({ productId }) {
         style={[styles.safeArea, { backgroundColor: theme.colors.background }]}>
         {header}
         <ProductNotFoundState
-          title="পণ্যটি পাওয়া যায়নি"
-          message="এই পণ্যটি আর পাওয়া যাচ্ছে না। অন্য পণ্য দেখুন।"
-          actionLabel="ফিরে যান"
+          title={t('পণ্যটি পাওয়া যায়নি')}
+          message={t('এই পণ্যটি আর পাওয়া যাচ্ছে না। অন্য পণ্য দেখুন।')}
+          actionLabel={t('ফিরে যান')}
           onAction={handleBack}
         />
       </SafeAreaView>
@@ -211,7 +211,7 @@ export function ProductDetails({ productId }) {
           padding="lg"
           style={{ marginTop: theme.spacing.md }}>
           <AppText variant="bodySmall" color="textSecondary">
-            আজকের বাজার দর
+            {t('আজকের বাজার দর')}
           </AppText>
 
           <View
@@ -228,7 +228,7 @@ export function ProductDetails({ productId }) {
               </AppText>
             ) : (
               <AppText variant="heading3" color="textMuted">
-                দাম পাওয়া যায়নি
+                {t('দাম পাওয়া যায়নি')}
               </AppText>
             )}
 
@@ -250,7 +250,7 @@ export function ProductDetails({ productId }) {
               ]}>
               <PriceChangeBadge change={product.change} accessible />
               <AppText variant="caption" color="textMuted">
-                গতকালের তুলনায়
+                {t('গতকালের তুলনায়')}
               </AppText>
             </View>
           ) : null}
@@ -262,7 +262,7 @@ export function ProductDetails({ productId }) {
               variant="heading3"
               color="textPrimary"
               accessibilityRole="header">
-              আগের দাম
+              {t('আগের দাম')}
             </AppText>
 
             <View style={{ marginTop: theme.spacing.sm }}>
@@ -299,13 +299,13 @@ export function ProductDetails({ productId }) {
               variant="heading3"
               color="textPrimary"
               accessibilityRole="header">
-              বাজারভিত্তিক দাম
+              {t('বাজারভিত্তিক দাম')}
             </AppText>
             <AppText
               variant="caption"
               color="textMuted"
               style={{ marginTop: theme.spacing.xs }}>
-              সর্বনিম্ন – সর্বোচ্চ
+              {t('সর্বনিম্ন – সর্বোচ্চ')}
             </AppText>
 
             <View style={{ marginTop: theme.spacing.sm }}>
@@ -354,8 +354,7 @@ export function ProductDetails({ productId }) {
             marginTop: theme.spacing.xl,
             paddingHorizontal: theme.spacing.md,
           }}>
-          এই পণ্যের বিস্তারিত বিবরণ ও সর্বশেষ হালনাগাদের সময় এই মুহূর্তে পাওয়া
-          যায় না। দাম বাজারভেদে ভিন্ন হতে পারে।
+          {t('এই পণ্যের বিস্তারিত বিবরণ ও সর্বশেষ হালনাগাদের সময় এই মুহূর্তে পাওয়া যায় না। দাম বাজারভেদে ভিন্ন হতে পারে।')}
         </AppText>
       </ScrollView>
     </SafeAreaView>

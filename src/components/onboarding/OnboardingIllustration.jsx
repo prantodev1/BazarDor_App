@@ -2,6 +2,13 @@ import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { AppCard, AppText } from '@/components/ui';
+import { useTranslation } from '@/i18n';
+import {
+  formatCount,
+  formatPercent,
+  formatPrice,
+  formatUnit,
+} from '@/lib/format';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 const CATEGORY_CHIPS = [
@@ -12,9 +19,9 @@ const CATEGORY_CHIPS = [
 ];
 
 const PLAN_ROWS = [
-  { icon: '🍚', name: 'চাল', quantity: '৫ কেজি', price: '৳ ৩২৫', done: true },
-  { icon: '🥬', name: 'সবজি', quantity: '২ কেজি', price: '৳ ১২০', done: true },
-  { icon: '🐟', name: 'মাছ', quantity: '১ কেজি', price: '৳ ২৪০', done: false },
+  { icon: '🍚', name: 'চাল', quantity: 5, unit: 'kg', price: 325, done: true },
+  { icon: '🥬', name: 'সবজি', quantity: 2, unit: 'kg', price: 120, done: true },
+  { icon: '🐟', name: 'মাছ', quantity: 1, unit: 'kg', price: 240, done: false },
 ];
 
 /**
@@ -65,13 +72,13 @@ function PricesVisual({ theme }) {
               আলু
             </AppText>
             <AppText variant="heading3" color="textPrimary">
-              ৳ ৩৫.০০
+              {formatPrice(35)}
             </AppText>
           </View>
 
           <View style={[styles.trendChip, { backgroundColor: theme.colors.priceUpSoft }]}>
             <AppText variant="caption" color="priceUp">
-              ▲ ২.৫%
+              {`▲ ${formatPercent(2.5)}`}
             </AppText>
           </View>
         </View>
@@ -124,7 +131,7 @@ function SearchVisual({ theme }) {
           চাল
         </AppText>
         <AppText variant="bodyMedium" color="primary">
-          ৳ ৬৫.০০
+          {formatPrice(65)}
         </AppText>
       </AppCard>
     </View>
@@ -132,6 +139,8 @@ function SearchVisual({ theme }) {
 }
 
 function PlanVisual({ theme }) {
+  const { t } = useTranslation();
+
   return (
     <View style={styles.centeredColumn}>
       <AppCard padding="md" style={styles.planCard}>
@@ -166,12 +175,12 @@ function PlanVisual({ theme }) {
                   {row.name}
                 </AppText>
                 <AppText variant="caption" color="textMuted">
-                  {row.quantity}
+                  {`${formatCount(row.quantity)} ${formatUnit(row.unit)}`}
                 </AppText>
               </View>
 
               <AppText variant="bodySmall" color="textPrimary">
-                {row.price}
+                {formatPrice(row.price)}
               </AppText>
             </View>
           ))}
@@ -184,7 +193,7 @@ function PlanVisual({ theme }) {
             মোট হিসাব
           </AppText>
           <AppText variant="heading3" color="textPrimary">
-            ৳ ৬৮৫
+            {formatPrice(685)}
           </AppText>
         </View>
       </AppCard>
@@ -201,7 +210,7 @@ function PlanVisual({ theme }) {
           },
         ]}>
         <AppText variant="bodySmall" color="priceDown">
-          সাশ্রয় ৳ ১২০ 🎉
+          {`${t('সাশ্রয়')} ${formatPrice(120)} 🎉`}
         </AppText>
       </View>
     </View>

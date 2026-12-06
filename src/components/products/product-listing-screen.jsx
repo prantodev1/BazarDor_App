@@ -87,9 +87,9 @@ export function ProductListingScreen({
 
       {status === 'error' && errorCode === 'not_found' ? (
         <ProductNotFoundState
-          title="ক্যাটাগরিটি পাওয়া যায়নি"
-          message="এই ক্যাটাগরির কোনো তথ্য পাওয়া যাচ্ছে না। অন্য ক্যাটাগরি দেখুন।"
-          actionLabel="ক্যাটাগরিতে ফিরে যান"
+          title={t('ক্যাটাগরিটি পাওয়া যায়নি')}
+          message={t('এই ক্যাটাগরির কোনো তথ্য পাওয়া যাচ্ছে না। অন্য ক্যাটাগরি দেখুন।')}
+          actionLabel={t('ক্যাটাগরিতে ফিরে যান')}
           onAction={handleBack}
         />
       ) : (

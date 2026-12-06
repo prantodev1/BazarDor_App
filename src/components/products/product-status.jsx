@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { AppButton, AppCard, AppText, LoadingIndicator } from '@/components/ui';
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 /** Animated skeleton grid shown while the first product request is in flight. */
 export function ProductLoadingState({ columns = 2 }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const [opacity] = useState(() => new Animated.Value(0.5));
 
   useEffect(() => {
@@ -37,7 +39,7 @@ export function ProductLoadingState({ columns = 2 }) {
         paddingTop: theme.spacing.lg,
       }}>
       <LoadingIndicator
-        label="পণ্য লোড হচ্ছে..."
+        label={t('পণ্য লোড হচ্ছে...')}
         style={{ paddingVertical: theme.spacing.sm }}
       />
 
@@ -77,12 +79,14 @@ export function ProductLoadingState({ columns = 2 }) {
 
 /** Network/API error with a retry action. */
 export function ProductErrorState({ message, onRetry }) {
+  const { t } = useTranslation();
+
   return (
     <ProductStateCard
       icon="⚠️"
-      title="পণ্য লোড করা যায়নি"
+      title={t('পণ্য লোড করা যায়নি')}
       message={message || 'ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।'}
-      actionLabel="আবার চেষ্টা করুন"
+      actionLabel={t('আবার চেষ্টা করুন')}
       onAction={onRetry}
     />
   );
@@ -90,15 +94,17 @@ export function ProductErrorState({ message, onRetry }) {
 
 /** API succeeded but the category (or the whole catalog) has no products. */
 export function ProductEmptyState({ message, onRetry }) {
+  const { t } = useTranslation();
+
   return (
     <ProductStateCard
       icon="🛒"
-      title="কোনো পণ্য পাওয়া যায়নি"
+      title={t('কোনো পণ্য পাওয়া যায়নি')}
       message={
         message ||
         'এই মুহূর্তে কোনো পণ্যের তথ্য পাওয়া যাচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।'
       }
-      actionLabel="আবার চেষ্টা করুন"
+      actionLabel={t('আবার চেষ্টা করুন')}
       onAction={onRetry}
     />
   );

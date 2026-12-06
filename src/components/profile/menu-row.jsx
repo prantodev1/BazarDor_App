@@ -52,15 +52,15 @@ export function MenuRow({
             variant="bodyMedium"
             color="textPrimary"
             style={{ fontFamily: theme.fonts.semibold }}>
-            {title}
+            {localizedTitle}
           </AppText>
-          {subtitle ? (
+          {localizedSubtitle ? (
             <AppText
               variant="caption"
               color="textMuted"
               numberOfLines={2}
               style={{ marginTop: 1 }}>
-              {subtitle}
+              {localizedSubtitle}
             </AppText>
           ) : null}
         </View>

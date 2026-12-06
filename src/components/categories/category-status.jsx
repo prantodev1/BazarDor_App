@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { AppButton, AppCard, AppText, LoadingIndicator } from '@/components/ui';
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 /** Animated skeleton grid shown while the first catalog request is in flight. */
 export function CategoryLoadingState({ columns = 2 }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const [opacity] = useState(() => new Animated.Value(0.5));
 
   useEffect(() => {
@@ -37,7 +39,7 @@ export function CategoryLoadingState({ columns = 2 }) {
         paddingTop: theme.spacing.lg,
       }}>
       <LoadingIndicator
-        label="ক্যাটাগরি লোড হচ্ছে..."
+        label={t('ক্যাটাগরি লোড হচ্ছে...')}
         style={{ paddingVertical: theme.spacing.sm }}
       />
 
@@ -71,10 +73,12 @@ export function CategoryLoadingState({ columns = 2 }) {
 
 /** Initial error state with a retry action. */
 export function CategoryErrorState({ message, onRetry }) {
+  const { t } = useTranslation();
+
   return (
     <CategoryStateCard
       icon="⚠️"
-      title="ক্যাটাগরি লোড করা যায়নি"
+      title={t('ক্যাটাগরি লোড করা যায়নি')}
       message={
         message ||
         'ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।'
@@ -86,11 +90,13 @@ export function CategoryErrorState({ message, onRetry }) {
 
 /** Honest empty state when the API succeeds but returns no categories. */
 export function CategoryEmptyState({ onRetry }) {
+  const { t } = useTranslation();
+
   return (
     <CategoryStateCard
       icon="🗂️"
-      title="কোনো ক্যাটাগরি পাওয়া যায়নি"
-      message="API এখন কোনো ক্যাটাগরি ফেরত দিচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।"
+      title={t('কোনো ক্যাটাগরি পাওয়া যায়নি')}
+      message={t('API এখন কোনো ক্যাটাগরি ফেরত দিচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।')}
       onRetry={onRetry}
     />
   );
@@ -98,6 +104,7 @@ export function CategoryEmptyState({ onRetry }) {
 
 function CategoryStateCard({ icon, title, message, onRetry }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
 
   return (
     <View
@@ -126,8 +133,8 @@ function CategoryStateCard({ icon, title, message, onRetry }) {
         </AppText>
 
         <AppButton
-          label="আবার চেষ্টা করুন"
-          accessibilityLabel="ক্যাটাগরি আবার লোড করুন"
+          label={t('আবার চেষ্টা করুন')}
+          accessibilityLabel={t('ক্যাটাগরি আবার লোড করুন')}
           onPress={onRetry}
           fullWidth
           style={{ marginTop: theme.spacing.lg }}

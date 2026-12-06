@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { t } from '@/i18n/translate';
 import {
   BazarDorApiError,
   fetchCategoryBySlug,
@@ -76,7 +77,7 @@ function useAsyncResource(loader) {
         const message =
           error instanceof BazarDorApiError
             ? error.message
-            : FALLBACK_ERROR_MESSAGE;
+            : t(FALLBACK_ERROR_MESSAGE);
         const errorCode =
           error instanceof BazarDorApiError ? error.code : null;
 
@@ -201,7 +202,7 @@ export function useProductDetails(productId) {
         productId === undefined ||
         String(productId).trim() === ''
       ) {
-        throw new BazarDorApiError('পণ্যটি পাওয়া যায়নি।', {
+        throw new BazarDorApiError(t('পণ্যটি পাওয়া যায়নি।'), {
           code: 'not_found',
         });
       }

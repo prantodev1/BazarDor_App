@@ -60,7 +60,7 @@ export function SortSheet({ sortKey, onClose, onSelect }) {
               variant="heading3"
               color="textPrimary"
               accessibilityRole="header">
-              সাজান
+              {t('সাজান')}
             </AppText>
 
             <Pressable
@@ -140,7 +140,7 @@ export function SortSheet({ sortKey, onClose, onSelect }) {
 
                   {selected ? (
                     <AppText variant="caption" color="primary">
-                      নির্বাচিত
+                      {t('নির্বাচিত')}
                     </AppText>
                   ) : null}
                 </Pressable>

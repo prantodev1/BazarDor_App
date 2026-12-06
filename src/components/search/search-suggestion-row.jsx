@@ -12,9 +12,26 @@ import { useAppTheme } from '@/providers/ThemeProvider';
  * Tapping it opens the existing Product Details screen. The row shows only real
  * API fields (emoji image, Bengali name, category, today's price and unit).
  */
-export function SearchSuggestionRow({ product, onPress }) {
+export function SearchSuggestionRow({ product, onPress, query = '' }) {
   const { theme } = useAppTheme();
   const { t } = useTranslation();
+  const productName = String(product?.nameBn ?? '');
+  const cleanQuery = String(query ?? '').trim();
+  const matchIndex = cleanQuery
+    ? productName.toLowerCase().indexOf(cleanQuery.toLowerCase())
+    : -1;
+  const nameContent =
+    matchIndex >= 0 ? (
+      <>
+        {productName.slice(0, matchIndex)}
+        <Text style={{ color: theme.colors.primary }}>
+          {productName.slice(matchIndex, matchIndex + cleanQuery.length)}
+        </Text>
+        {productName.slice(matchIndex + cleanQuery.length)}
+      </>
+    ) : (
+      productName
+    );
   const unitLabel = formatUnitLabel(product.unit);
   const hasPrice = product.today !== null && product.today !== undefined;
   const priceLabel = hasPrice
@@ -49,7 +66,7 @@ export function SearchSuggestionRow({ product, onPress }) {
             color="textPrimary"
             numberOfLines={1}
             style={{ fontFamily: theme.fonts.semibold }}>
-            {product.nameBn}
+            {nameContent}
           </AppText>
 
           {product.categoryNameBn ? (

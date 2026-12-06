@@ -40,7 +40,7 @@ export function RecentSearches({ history, onSelect, onRemove, onClear }) {
           variant="bodySmall"
           color="textSecondary"
           style={{ fontFamily: theme.fonts.semibold }}>
-          সাম্প্রতিক সার্চ
+          {t('সাম্প্রতিক সার্চ')}
         </AppText>
 
         <Pressable
@@ -50,7 +50,7 @@ export function RecentSearches({ history, onSelect, onRemove, onClear }) {
           hitSlop={8}
           style={({ pressed }) => [{ opacity: pressed ? 0.6 : 1 }]}>
           <AppText variant="caption" color="primary">
-            সব মুছুন
+            {t('সব মুছুন')}
           </AppText>
         </Pressable>
       </View>

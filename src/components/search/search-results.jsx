@@ -19,6 +19,7 @@ import { useAppTheme } from '@/providers/ThemeProvider';
  */
 export function SearchResults({ results, onSelectProduct, bottomInset = 0 }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const { width } = useWindowDimensions();
   const columns = width >= 760 ? 3 : 2;
 
@@ -57,7 +58,7 @@ export function SearchResults({ results, onSelectProduct, bottomInset = 0 }) {
           color="textMuted"
           align="center"
           style={{ marginTop: theme.spacing.sm }}>
-          দাম বাজারভেদে ভিন্ন হতে পারে।
+          {t('দাম বাজারভেদে ভিন্ন হতে পারে।')}
         </AppText>
       }
     />
@@ -99,7 +100,7 @@ export function SearchEmptyState({
           color="textPrimary"
           align="center"
           style={{ marginTop: theme.spacing.sm }}>
-          কোনো পণ্য পাওয়া যায়নি
+          {t('কোনো পণ্য পাওয়া যায়নি')}
         </AppText>
 
         <AppText
@@ -112,7 +113,7 @@ export function SearchEmptyState({
 
         {hasFilters && onResetFilters ? (
           <AppButton
-            label="ফিল্টার রিসেট করুন"
+            label={t('ফিল্টার রিসেট করুন')}
             variant="outline"
             fullWidth
             onPress={onResetFilters}
@@ -122,7 +123,7 @@ export function SearchEmptyState({
 
         {onShowAll ? (
           <AppButton
-            label="সব পণ্য দেখুন"
+            label={t('সব পণ্য দেখুন')}
             variant={hasFilters ? 'ghost' : 'outline'}
             fullWidth
             onPress={onShowAll}

@@ -7,6 +7,7 @@ import {
   formatPercent,
 } from '@/lib/format';
 import { getTopMovers, getUniqueMarketCount } from '@/lib/market';
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 import { SectionHeader } from './section-header';
@@ -20,6 +21,7 @@ import { SectionHeader } from './section-header';
  */
 export function MarketPriceSection({ products, categories, dateLabel }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const { riser, faller } = getTopMovers(products);
   const marketCount = getUniqueMarketCount(products);
 
@@ -43,8 +45,8 @@ export function MarketPriceSection({ products, categories, dateLabel }) {
         },
       ]}>
       <SectionHeader
-        title="আজকের বাজারদর"
-        subtitle="নিত্যপ্রয়োজনীয় পণ্যের সর্বশেষ দাম"
+        title={t('আজকের বাজারদর')}
+        subtitle={t('নিত্যপ্রয়োজনীয় পণ্যের সর্বশেষ দাম')}
       />
 
       <View
@@ -119,7 +121,7 @@ export function MarketPriceSection({ products, categories, dateLabel }) {
         />
 
         <AppText variant="caption" color="rgba(255, 255, 255, 0.78)">
-          আজকের উল্লেখযোগ্য পরিবর্তন
+          {t('আজকের উল্লেখযোগ্য পরিবর্তন')}
         </AppText>
 
         <View style={[styles.moversRow, { marginTop: theme.spacing.sm }]}>
@@ -128,7 +130,7 @@ export function MarketPriceSection({ products, categories, dateLabel }) {
 
           {!riser && !faller ? (
             <AppText variant="bodySmall" color="rgba(255, 255, 255, 0.86)">
-              আজ উল্লেখযোগ্য দাম পরিবর্তন নেই।
+              {t('আজ উল্লেখযোগ্য দাম পরিবর্তন নেই।')}
             </AppText>
           ) : null}
         </View>

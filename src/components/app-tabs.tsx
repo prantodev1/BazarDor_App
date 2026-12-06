@@ -1,10 +1,8 @@
 import type { Href } from 'expo-router';
 import { Tabs, TabList, TabSlot, TabTrigger } from 'expo-router/ui';
 
-import {
-  BottomTabBar,
-  BottomTabButton,
-} from '@/components/navigation/bottom-tab-bar';
+import { BottomTabBar, BottomTabButton } from '@/components/navigation/bottom-tab-bar';
+import { useTranslation } from '@/i18n';
 
 /**
  * Four Bengali bottom tabs.
@@ -52,6 +50,8 @@ const TABS = [
 }[];
 
 export default function AppTabs() {
+  const { t } = useTranslation();
+
   return (
     <Tabs>
       <TabSlot />
@@ -61,7 +61,7 @@ export default function AppTabs() {
           {TABS.map((tab) => (
             <TabTrigger key={tab.name} name={tab.name} href={tab.href} asChild>
               <BottomTabButton
-                label={tab.label}
+                label={t(tab.label)}
                 icon={tab.icon}
                 fallbackIcon={tab.fallbackIcon}
               />

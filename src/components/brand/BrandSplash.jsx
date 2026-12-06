@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui';
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 import { BrandLogo } from './BrandLogo';
@@ -21,6 +22,7 @@ import { BrandLogo } from './BrandLogo';
  */
 export function BrandSplash({ ready = false, onFinish, minDuration = 1300 }) {
   const { theme, mode } = useAppTheme();
+  const { t } = useTranslation();
 
   // Stable Animated values. `useState` is the React Compiler friendly way to
   // keep a mutable object for the lifetime of the component.
@@ -138,14 +140,14 @@ export function BrandSplash({ ready = false, onFinish, minDuration = 1300 }) {
           },
         ]}>
         <AppText variant="heading1" color="textPrimary" align="center">
-          বাজার দর
+          {t('বাজার দর')}
         </AppText>
         <AppText
           variant="bodyMedium"
           color="textSecondary"
           align="center"
           style={[styles.tagline, { marginTop: theme.spacing.sm }]}>
-          প্রতিদিনের বাজারদর, হাতের মুঠোয়
+          {t('প্রতিদিনের বাজারদর, হাতের মুঠোয়')}
         </AppText>
       </Animated.View>
     </Animated.View>

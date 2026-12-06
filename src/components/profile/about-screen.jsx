@@ -48,7 +48,7 @@ export function AboutScreen() {
     <SafeAreaView
       edges={['top', 'left', 'right', 'bottom']}
       style={[styles.safeArea, { backgroundColor: theme.colors.background }]}>
-      <ScreenHeader title="অ্যাপ সম্পর্কে" onBack={handleBack} />
+      <ScreenHeader title={t('অ্যাপ সম্পর্কে')} onBack={handleBack} />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -65,22 +65,21 @@ export function AboutScreen() {
               color="textPrimary"
               align="center"
               style={{ marginTop: theme.spacing.md }}>
-              বাজার দর
+              {t('বাজার দর')}
             </AppText>
             <AppText
               variant="bodyMedium"
               color="textSecondary"
               align="center"
               style={{ marginTop: theme.spacing.xs }}>
-              প্রতিদিনের বাজারদর, হাতের মুঠোয়
+              {t('প্রতিদিনের বাজারদর, হাতের মুঠোয়')}
             </AppText>
             <AppText
               variant="bodySmall"
               color="textMuted"
               align="center"
               style={{ marginTop: theme.spacing.md }}>
-              বাংলাদেশের নিত্যপ্রয়োজনীয় পণ্যের আজকের বাজারদর দেখার একটি সহজ,
-              বাংলা-প্রথম মোবাইল অ্যাপ।
+              {t('বাংলাদেশের নিত্যপ্রয়োজনীয় পণ্যের আজকের বাজারদর দেখার একটি সহজ, বাংলা-প্রথম মোবাইল অ্যাপ।')}
             </AppText>
             <View
               style={[
@@ -105,7 +104,7 @@ export function AboutScreen() {
               marginBottom: theme.spacing.sm,
               fontFamily: theme.fonts.semibold,
             }}>
-            ডেটা ও প্রকল্প
+            {t('ডেটা ও প্রকল্প')}
           </AppText>
 
           <View style={{ gap: theme.spacing.sm }}>
@@ -114,7 +113,7 @@ export function AboutScreen() {
                 variant="bodyMedium"
                 color="textPrimary"
                 style={{ fontFamily: theme.fonts.semibold }}>
-                ডেটা সূত্র
+                {t('ডেটা সূত্র')}
               </AppText>
               <AppText
                 variant="caption"
@@ -126,14 +125,13 @@ export function AboutScreen() {
                 variant="caption"
                 color="textMuted"
                 style={{ marginTop: theme.spacing.xs }}>
-                পণ্য, ক্যাটাগরি ও বাজারদর সরাসরি Bazar Dor API থেকে আসে। অ্যাপে
-                কোনো পণ্য বা দাম নিজে থেকে তৈরি করা হয় না।
+                {t('পণ্য, ক্যাটাগরি ও বাজারদর সরাসরি Bazar Dor API থেকে আসে। অ্যাপে কোনো পণ্য বা দাম নিজে থেকে তৈরি করা হয় না।')}
               </AppText>
             </AppCard>
 
             <MenuRow
               icon="🌐"
-              title="ওয়েবসাইট"
+              title={t('ওয়েবসাইট')}
               subtitle={WEBSITE_URL}
               external
               onPress={() => openUrl(WEBSITE_URL)}
@@ -141,8 +139,8 @@ export function AboutScreen() {
 
             <MenuRow
               icon="🐙"
-              title="ডেভেলপার"
-              subtitle="prantodev1 · GitHub রিপোজিটরি"
+              title={t('ডেভেলপার')}
+              subtitle={t('prantodev1 · GitHub রিপোজিটরি')}
               external
               onPress={() => openUrl(GITHUB_URL)}
             />
@@ -156,21 +154,18 @@ export function AboutScreen() {
               marginBottom: theme.spacing.sm,
               fontFamily: theme.fonts.semibold,
             }}>
-            গোপনীয়তা
+            {t('গোপনীয়তা')}
           </AppText>
 
           <AppCard padding="md">
             <AppText variant="bodySmall" color="textSecondary">
-              অ্যাপটি কোনো লগইন, ব্যক্তিগত প্রোফাইল বা লোকেশন সংগ্রহ করে না।
-              পছন্দের পণ্য, সার্চ ইতিহাস ও থিম পছন্দ শুধু আপনার ডিভাইসে সংরক্ষিত
-              থাকে। এই তথ্য কোনো সার্ভারে পাঠানো হয় না।
+              {t('অ্যাপটি কোনো লগইন, ব্যক্তিগত প্রোফাইল বা লোকেশন সংগ্রহ করে না। পছন্দের পণ্য, সার্চ ইতিহাস ও থিম পছন্দ শুধু আপনার ডিভাইসে সংরক্ষিত থাকে। এই তথ্য কোনো সার্ভারে পাঠানো হয় না।')}
             </AppText>
             <AppText
               variant="caption"
               color="textMuted"
               style={{ marginTop: theme.spacing.sm }}>
-              এই সংস্করণে আলাদা অনলাইন প্রাইভেসি পলিসি পেজ নেই, তাই কোনো অনুমানভিত্তিক
-              লিংক দেখানো হচ্ছে না।
+              {t('এই সংস্করণে আলাদা অনলাইন প্রাইভেসি পলিসি পেজ নেই, তাই কোনো অনুমানভিত্তিক লিংক দেখানো হচ্ছে না।')}
             </AppText>
           </AppCard>
 
@@ -179,8 +174,7 @@ export function AboutScreen() {
             color="textMuted"
             align="center"
             style={{ marginTop: theme.layout.sectionGap }}>
-            এটি মূল Bazar Dor ওয়েবসাইটের মোবাইল অ্যাপ সংস্করণ। মূল ওয়েবসাইট বা
-            ব্যাকএন্ডের কোনো পরিবর্তন করা হয়নি।
+            {t('এটি মূল Bazar Dor ওয়েবসাইটের মোবাইল অ্যাপ সংস্করণ। মূল ওয়েবসাইট বা ব্যাকএন্ডের কোনো পরিবর্তন করা হয়নি।')}
           </AppText>
         </View>
       </ScrollView>

@@ -31,8 +31,8 @@ export function HomeSearchBar({ value, onChangeText, onSubmit }) {
       <AppInput
         value={value}
         onChangeText={onChangeText}
-        placeholder="পণ্য খুঁজুন..."
-        accessibilityLabel="পণ্য খুঁজুন"
+        placeholder={t('পণ্য খুঁজুন...')}
+        accessibilityLabel={t('পণ্য খুঁজুন')}
         leftIcon={
           <Text
             allowFontScaling={false}
@@ -70,6 +70,7 @@ export function HomeSearchBar({ value, onChangeText, onSubmit }) {
         autoCapitalize="none"
         autoCorrect={false}
         inputStyle={styles.input}
+        fieldStyle={{ borderRadius: theme.radius.full }}
       />
     </View>
   );

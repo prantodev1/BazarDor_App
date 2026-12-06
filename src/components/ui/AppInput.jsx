@@ -27,6 +27,7 @@ export function AppInput({
   onFocus,
   onBlur,
   accessibilityLabel,
+  fieldStyle,
   ...rest
 }) {
   const { theme } = useAppTheme();
@@ -81,6 +82,7 @@ export function AppInput({
             borderRadius: theme.radius.medium,
             paddingHorizontal: theme.spacing.md,
           },
+          fieldStyle,
         ]}>
         {leftIcon ? (
           <View pointerEvents="none" style={{ marginRight: theme.spacing.sm }}>

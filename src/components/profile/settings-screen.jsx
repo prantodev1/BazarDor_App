@@ -103,15 +103,14 @@ export function SettingsScreen() {
             variant="bodySmall"
             color="textSecondary"
             style={{ fontFamily: theme.fonts.semibold }}>
-            থিম
+            {t('থিম')}
           </AppText>
 
           <AppText
             variant="caption"
             color="textMuted"
             style={{ marginTop: theme.spacing.xs, marginBottom: theme.spacing.sm }}>
-            থিম পরিবর্তন সাথে সাথে পুরো অ্যাপে প্রয়োগ হয় এবং পরের বার অ্যাপ খুললেও
-            থাকবে।
+            {t('থিম পরিবর্তন সাথে সাথে পুরো অ্যাপে প্রয়োগ হয় এবং পরের বার অ্যাপ খুললেও থাকবে।')}
           </AppText>
 
           <View style={{ gap: theme.spacing.sm }}>
@@ -133,15 +132,14 @@ export function SettingsScreen() {
               marginTop: theme.layout.sectionGap,
               fontFamily: theme.fonts.semibold,
             }}>
-            ভাষা
+            {t('ভাষা')}
           </AppText>
 
           <AppText
             variant="caption"
             color="textMuted"
             style={{ marginTop: theme.spacing.xs, marginBottom: theme.spacing.sm }}>
-            ভাষা পরিবর্তন সাথে সাথে পুরো অ্যাপে প্রয়োগ হয় এবং পরের বার অ্যাপ খুললেও
-            থাকবে।
+            {t('ভাষা পরিবর্তন সাথে সাথে পুরো অ্যাপে প্রয়োগ হয় এবং পরের বার অ্যাপ খুললেও থাকবে।')}
           </AppText>
 
           <View style={{ gap: theme.spacing.sm }}>
@@ -163,18 +161,18 @@ export function SettingsScreen() {
               marginTop: theme.layout.sectionGap,
               fontFamily: theme.fonts.semibold,
             }}>
-            তথ্য
+            {t('তথ্য')}
           </AppText>
 
           <AppCard padding="md" style={{ marginTop: theme.spacing.sm }}>
             <AppText variant="bodyMedium" color="textPrimary">
-              সার্চ ইতিহাস
+              {t('সার্চ ইতিহাস')}
             </AppText>
             <AppText
               variant="caption"
               color="textMuted"
               style={{ marginTop: 2 }}>
-              সাম্প্রতিক সার্চগুলো শুধু এই ডিভাইসে সংরক্ষিত থাকে।
+              {t('সাম্প্রতিক সার্চগুলো শুধু এই ডিভাইসে সংরক্ষিত থাকে।')}
             </AppText>
 
             <Pressable
@@ -191,7 +189,7 @@ export function SettingsScreen() {
                 },
               ]}>
               <AppText variant="bodySmall" color="error">
-                সার্চ ইতিহাস মুছুন
+                {t('সার্চ ইতিহাস মুছুন')}
               </AppText>
             </Pressable>
 
@@ -202,8 +200,8 @@ export function SettingsScreen() {
                 style={{ marginTop: theme.spacing.sm }}
                 accessibilityLiveRegion="polite">
                 {historyStatus === 'success'
-                  ? 'সার্চ ইতিহাস মুছে ফেলা হয়েছে।'
-                  : 'সার্চ ইতিহাস মুছতে পারেনি। আবার চেষ্টা করুন।'}
+                  ? t('সার্চ ইতিহাস মুছে ফেলা হয়েছে।')
+                  : t('সার্চ ইতিহাস মুছতে পারেনি। আবার চেষ্টা করুন।')}
               </AppText>
             ) : null}
           </AppCard>
@@ -216,8 +214,7 @@ export function SettingsScreen() {
               backgroundColor: theme.colors.surfaceSecondary,
             }}>
             <AppText variant="caption" color="textMuted">
-              অ্যাপটি কোনো অ্যাকাউন্ট, লোকেশন বা ব্যক্তিগত তথ্য সংগ্রহ করে না।
-              পছন্দের তালিকা, সার্চ ইতিহাস ও থিম পছন্দ শুধু আপনার ডিভাইসে থাকে।
+              {t('অ্যাপটি কোনো অ্যাকাউন্ট, লোকেশন বা ব্যক্তিগত তথ্য সংগ্রহ করে না। পছন্দের তালিকা, সার্চ ইতিহাস ও থিম পছন্দ শুধু আপনার ডিভাইসে থাকে।')}
             </AppText>
           </AppCard>
         </View>
@@ -257,10 +254,10 @@ function ThemeOption({ option, selected, onPress, t }) {
             variant="bodyMedium"
             color="textPrimary"
             style={{ fontFamily: theme.fonts.semibold }}>
-            {option.label}
+            {t(option.label)}
           </AppText>
           <AppText variant="caption" color="textMuted">
-            {option.description}
+            {t(option.description)}
           </AppText>
         </View>
 
@@ -322,10 +319,10 @@ function LanguageOption({ option, selected, onPress, t }) {
             variant="bodyMedium"
             color="textPrimary"
             style={{ fontFamily: theme.fonts.semibold }}>
-            {option.label}
+            {t(option.label)}
           </AppText>
           <AppText variant="caption" color="textMuted">
-            {option.description}
+            {t(option.description)}
           </AppText>
         </View>
 

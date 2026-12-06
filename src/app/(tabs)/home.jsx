@@ -16,6 +16,7 @@ import {
   ProductCarousel,
 } from '@/components/home';
 import { AppText } from '@/components/ui';
+import { useTranslation } from '@/i18n';
 import { useHomeData } from '@/hooks/use-home-data';
 import { pickEssentialProducts } from '@/lib/market';
 import { useAppTheme } from '@/providers/ThemeProvider';
@@ -32,6 +33,7 @@ import { useAppTheme } from '@/providers/ThemeProvider';
  */
 export default function HomeScreen() {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const {
     status,
     categories,
@@ -168,8 +170,8 @@ export default function HomeScreen() {
             />
 
             <ProductCarousel
-              title="নিত্যপ্রয়োজনীয় পণ্য"
-              subtitle="প্রতিটি ক্যাটাগরি থেকে একটি করে পণ্য"
+              title={t('নিত্যপ্রয়োজনীয় পণ্য')}
+              subtitle={t('প্রতিটি ক্যাটাগরি থেকে একটি করে পণ্য')}
               products={essentialProducts}
               onSeeAll={handleSeeAllProducts}
               onSelectProduct={handleSelectProduct}
@@ -186,7 +188,7 @@ export default function HomeScreen() {
               marginTop: theme.spacing['2xl'],
               paddingHorizontal: theme.layout.screenPadding,
             }}>
-            দাম বাজারভেদে ভিন্ন হতে পারে।
+            {t('দাম বাজারভেদে ভিন্ন হতে পারে।')}
           </AppText>
         ) : null}
 

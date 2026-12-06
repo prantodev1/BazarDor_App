@@ -9,11 +9,13 @@ import {
 } from 'react-native';
 
 import { AppButton, AppCard, AppText, LoadingIndicator } from '@/components/ui';
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 /** Skeleton layout shown while the first API request is in flight. */
 export function HomeLoadingState() {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const [opacity] = useState(() => new Animated.Value(0.5));
 
   useEffect(() => {
@@ -46,7 +48,7 @@ export function HomeLoadingState() {
         marginTop: theme.layout.sectionGap,
       }}>
       <LoadingIndicator
-        label="বাজারদর লোড হচ্ছে..."
+        label={t('বাজারদর লোড হচ্ছে...')}
         style={{ paddingVertical: theme.spacing.sm }}
       />
 
@@ -85,6 +87,7 @@ export function HomeLoadingState() {
 /** Initial error state with a retry action. */
 export function HomeErrorState({ message, onRetry }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
 
   return (
     <View
@@ -101,7 +104,7 @@ export function HomeErrorState({ message, onRetry }) {
         </Text>
 
         <AppText variant="heading3" color="textPrimary" align="center">
-          বাজারদর লোড করা যায়নি
+          {t('বাজারদর লোড করা যায়নি')}
         </AppText>
 
         <AppText
@@ -113,8 +116,8 @@ export function HomeErrorState({ message, onRetry }) {
         </AppText>
 
         <AppButton
-          label="আবার চেষ্টা করুন"
-          accessibilityLabel="বাজারদর আবার লোড করুন"
+          label={t('আবার চেষ্টা করুন')}
+          accessibilityLabel={t('বাজারদর আবার লোড করুন')}
           onPress={onRetry}
           fullWidth
           style={{ marginTop: theme.spacing.lg }}
@@ -127,6 +130,7 @@ export function HomeErrorState({ message, onRetry }) {
 /** Honest empty state when the API succeeds but returns no products/categories. */
 export function HomeEmptyState({ onRetry }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
 
   return (
     <View
@@ -143,7 +147,7 @@ export function HomeEmptyState({ onRetry }) {
         </Text>
 
         <AppText variant="heading3" color="textPrimary" align="center">
-          কোনো পণ্যের তথ্য পাওয়া যায়নি
+          {t('কোনো পণ্যের তথ্য পাওয়া যায়নি')}
         </AppText>
 
         <AppText
@@ -151,13 +155,12 @@ export function HomeEmptyState({ onRetry }) {
           color="textSecondary"
           align="center"
           style={{ marginTop: theme.spacing.sm }}>
-          API এখন কোনো পণ্য বা ক্যাটাগরি ফেরত দিচ্ছে না। কিছুক্ষণ পরে আবার
-          চেষ্টা করুন।
+          {t('API এখন কোনো পণ্য বা ক্যাটাগরি ফেরত দিচ্ছে না। কিছুক্ষণ পরে আবার চেষ্টা করুন।')}
         </AppText>
 
         <AppButton
-          label="আবার চেষ্টা করুন"
-          accessibilityLabel="পণ্যের তথ্য আবার লোড করুন"
+          label={t('আবার চেষ্টা করুন')}
+          accessibilityLabel={t('পণ্যের তথ্য আবার লোড করুন')}
           onPress={onRetry}
           fullWidth
           style={{ marginTop: theme.spacing.lg }}
@@ -174,6 +177,7 @@ export function HomeEmptyState({ onRetry }) {
  */
 export function InlineNotice({ message, onDismiss, tone = 'info', style }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const isWarning = tone === 'warning';
 
   return (
@@ -206,7 +210,7 @@ export function InlineNotice({ message, onDismiss, tone = 'info', style }) {
       {onDismiss ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="বার্তা বন্ধ করুন"
+          accessibilityLabel={t('বার্তা বন্ধ করুন')}
           onPress={onDismiss}
           hitSlop={10}
           style={({ pressed }) => ({ opacity: pressed ? 0.55 : 1 })}>

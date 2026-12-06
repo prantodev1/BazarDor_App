@@ -256,8 +256,8 @@ export function SearchScreen({ initialQuery = '' }) {
             setHasSearched(false);
           }
         }}
-        placeholder="পণ্য খুঁজুন..."
-        accessibilityLabel="পণ্য খুঁজুন"
+        placeholder={t('পণ্য খুঁজুন...')}
+        accessibilityLabel={t('পণ্য খুঁজুন')}
         autoFocus={!String(initialQuery ?? '').trim()}
         autoCapitalize="none"
         autoCorrect={false}
@@ -277,7 +277,7 @@ export function SearchScreen({ initialQuery = '' }) {
           query ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="সার্চ মুছুন"
+              accessibilityLabel={t('সার্চ মুছুন')}
               onPress={handleClear}
               hitSlop={10}
               style={({ pressed }) => [
@@ -297,6 +297,7 @@ export function SearchScreen({ initialQuery = '' }) {
           ) : null
         }
         inputStyle={styles.input}
+        fieldStyle={{ borderRadius: theme.radius.full }}
       />
     </View>
   );
@@ -305,7 +306,7 @@ export function SearchScreen({ initialQuery = '' }) {
     <SafeAreaView
       edges={['top', 'left', 'right']}
       style={[styles.safeArea, { backgroundColor: theme.colors.background }]}>
-      <ScreenHeader title="পণ্য খুঁজুন" onBack={handleBack} />
+      <ScreenHeader title={t('পণ্য খুঁজুন')} onBack={handleBack} />
 
       {searchInput}
 
@@ -330,7 +331,7 @@ export function SearchScreen({ initialQuery = '' }) {
       ) : null}
 
       {status === 'loading' ? (
-        <LoadingIndicator fullScreen label="পণ্য লোড হচ্ছে..." />
+        <LoadingIndicator fullScreen label={t('পণ্য লোড হচ্ছে...')} />
       ) : status === 'error' ? (
         <ProductErrorState message={error} onRetry={retry} />
       ) : isTyping ? (
@@ -406,6 +407,7 @@ export function SearchScreen({ initialQuery = '' }) {
 
 function CategoryStrip({ categories, selected, onSelect }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
 
   return (
     <ScrollView
@@ -418,7 +420,7 @@ function CategoryStrip({ categories, selected, onSelect }) {
         gap: theme.spacing.sm,
       }}>
       <CategoryPill
-        label="সব"
+        label={t('সব')}
         selected={selected === 'all'}
         onPress={() => onSelect('all')}
       />
@@ -521,7 +523,7 @@ function SearchToolbar({
             ⚙
           </Text>
           <AppText variant="caption" color="textPrimary">
-            ফিল্টার
+            {t('ফিল্টার')}
           </AppText>
           {activeFilterCount > 0 ? (
             <View
@@ -564,7 +566,7 @@ function SearchToolbar({
             ⇅
           </Text>
           <AppText variant="caption" color="textPrimary" numberOfLines={1}>
-            সাজান
+            {t('সাজান')}
           </AppText>
           <AppText
             variant="caption"
@@ -696,7 +698,11 @@ function SuggestionList({
       keyboardDismissMode="on-drag"
       showsVerticalScrollIndicator={false}
       renderItem={({ item }) => (
-        <SearchSuggestionRow product={item} onPress={() => onSelect(item)} />
+        <SearchSuggestionRow
+          product={item}
+          query={query}
+          onPress={() => onSelect(item)}
+        />
       )}
       ItemSeparatorComponent={() => (
         <View style={{ height: theme.spacing.sm }} />
@@ -714,7 +720,7 @@ function SuggestionList({
       ListFooterComponent={
         total > suggestions.length || String(query).trim() ? (
           <AppButton
-            label="সব ফলাফল দেখুন"
+            label={t('সব ফলাফল দেখুন')}
             variant="outline"
             fullWidth
             onPress={onShowAll}
@@ -740,6 +746,7 @@ function IdleContent({
   bottomInset,
 }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
 
   return (
     <ScrollView
@@ -764,19 +771,18 @@ function IdleContent({
             🔎
           </Text>
           <AppText variant="heading3" color="textPrimary" align="center">
-            পণ্যের নাম লিখে খুঁজুন
+            {t('পণ্যের নাম লিখে খুঁজুন')}
           </AppText>
           <AppText
             variant="bodySmall"
             color="textSecondary"
             align="center"
             style={{ marginTop: theme.spacing.sm }}>
-            বাংলা বা ইংরেজি নাম, আংশিক শব্দ কিংবা ক্যাটাগরি দিয়েও খোঁজা যায়।
-            যেমন: চাল, ডাল, chal।
+            {t('বাংলা বা ইংরেজি নাম, আংশিক শব্দ কিংবা ক্যাটাগরি দিয়েও খোঁজা যায়। যেমন: চাল, ডাল, chal।')}
           </AppText>
 
           <AppButton
-            label="সব পণ্য দেখুন"
+            label={t('সব পণ্য দেখুন')}
             variant="outline"
             fullWidth
             onPress={onShowAll}
@@ -789,7 +795,7 @@ function IdleContent({
           color="textMuted"
           align="center"
           style={{ marginTop: theme.spacing.lg }}>
-          সাম্প্রতিক সার্চ শুধু এই ডিভাইসে সংরক্ষিত থাকে।
+          {t('সাম্প্রতিক সার্চ শুধু এই ডিভাইসে সংরক্ষিত থাকে।')}
         </AppText>
       </View>
     </ScrollView>

@@ -2,6 +2,7 @@ import { FlatList, StyleSheet, View } from 'react-native';
 
 import { ProductCard } from '@/components/products';
 import { AppCard, AppText } from '@/components/ui';
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 import { SectionHeader } from './section-header';
@@ -21,6 +22,7 @@ export function ProductCarousel({
   onSelectProduct,
 }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
 
   return (
     <View style={{ marginTop: theme.layout.sectionGap }}>
@@ -28,7 +30,7 @@ export function ProductCarousel({
         <SectionHeader
           title={title}
           subtitle={subtitle}
-          actionLabel={onSeeAll ? 'সব দেখুন' : undefined}
+          actionLabel={onSeeAll ? t('সব দেখুন') : undefined}
           onAction={onSeeAll}
         />
       </View>
@@ -69,7 +71,7 @@ export function ProductCarousel({
           }}>
           <AppCard padding="md">
             <AppText variant="bodySmall" color="textSecondary" align="center">
-              এই মুহূর্তে পণ্যের তথ্য পাওয়া যায়নি।
+              {t('এই মুহূর্তে পণ্যের তথ্য পাওয়া যায়নি।')}
             </AppText>
           </AppCard>
         </View>

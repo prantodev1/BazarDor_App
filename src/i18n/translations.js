@@ -22,7 +22,6 @@ export function normalizeLanguage(value) {
   return LANGUAGES.includes(value) ? value : DEFAULT_LANGUAGE;
 }
 
-/* eslint-disable max-len */
 export const en = {
   /* ------------------------------- Tabs ---------------------------------- */
   'হোম': 'Home',
@@ -51,6 +50,15 @@ export const en = {
   'পরবর্তী স্লাইডে যান': 'Go to the next slide',
   'শুরু করুন': 'Get started',
   'বাজার দর শুরু করুন': 'Start Bazar Dor',
+  'স্লাইড {index}: {eyebrow}': 'Slide {index}: {eyebrow}',
+
+  /* ------------------------------ Language ------------------------------- */
+  'বাংলা': 'Bengali',
+  'ইংরেজি': 'English',
+  'অ্যাপের ডিফল্ট ভাষা': "The app's default language",
+  'অ্যাপটি ইংরেজিতে ব্যবহার করুন': 'Use the app in English',
+  'ভাষা পরিবর্তন সাথে সাথে পুরো অ্যাপে প্রয়োগ হয় এবং পরের বার অ্যাপ খুললেও থাকবে।':
+    'Language changes apply instantly across the app and persist after restart.',
 
   /* ------------------------------- Brand --------------------------------- */
   'বাজার দর': 'Bazar Dor',
@@ -70,6 +78,8 @@ export const en = {
   'আজ উল্লেখযোগ্য দাম পরিবর্তন নেই।': 'No notable price changes today.',
   'পণ্যের ক্যাটাগরি': 'Product categories',
   'সব দেখুন': 'See all',
+  'নিত্যপ্রয়োজনীয় পণ্য': 'Latest products',
+  'প্রতিটি ক্যাটাগরি থেকে একটি করে পণ্য': 'One product from each category',
   'পণ্য নেই': 'No products',
   'এই মুহূর্তে পণ্যের তথ্য পাওয়া যায়নি।':
     'No product information available right now.',
@@ -175,7 +185,71 @@ export const en = {
   'দামের ফিল্টার সরান': 'Remove price filter',
   'কোনো মিল নেই': 'No matches',
   'সাজানোর': 'Sort by',
+  '{count}টি ক্যাটাগরি': '{count} categories',
+  '{count}টি পণ্য': '{count} products',
+  '{count}টি মিল': '{count} matches',
+  '{label}, {count}টি পণ্য': '{label}: {count} products',
+  'দামের ফিল্টার {range}, সরিয়ে ফেলুন': 'Remove the price filter {range}',
+  'সব পণ্য': 'All products',
+  'সব ফলাফল দেখুন': 'View all results',
+  'সব সার্চ ইতিহাস মুছুন': 'Clear all search history',
+  'সাজান, বর্তমানে {sort}': 'Sort, currently {sort}',
+  'ফিল্টার, {count}টি সক্রিয়': 'Filters, {count} active',
 
+  '{count}টি সংরক্ষিত পণ্য এই মুহূর্তে পাওয়া যাচ্ছে না।':
+    '{count} saved products are unavailable right now.',
+  '{name} ক্যাটাগরি': 'The {name} category',
+  '{name} পছন্দের তালিকা থেকে সরান': 'Remove {name} from favorites',
+  '{name} পছন্দের তালিকায় যোগ করুন': 'Add {name} to favorites',
+  '{count}টি সংরক্ষিত পণ্য': '{count} saved products',
+  '{name}, {price}। বিস্তারিত দেখতে খুলুন।': '{name}, {price}. Open product details.',
+  '{name} এর ছবি': 'Image of {name}',
+  'সার্চ বাতিল করুন': 'Clear search',
+  'আগের দাম {price}': 'Previous price: {price}',
+  '{name}, {price}{previous}। {change}।': '{name}, {price}{previous}. {change}.',
+  'মোট {count}টি পণ্য': 'Total {count} products',
+  'ক্যাটাগরিটি পাওয়া যায়নি': 'Category not found',
+  'ক্যাটাগরিটি পাওয়া যায়নি।': 'Category not found.',
+  'এই ক্যাটাগরির কোনো তথ্য পাওয়া যাচ্ছে না। অন্য ক্যাটাগরি দেখুন।':
+    'No data is available for this category. Please try another category.',
+  'ক্যাটাগরিতে ফিরে যান': 'Go back to categories',
+  '{term} আবার সার্চ করুন': 'Search again with {term}',
+  '{term} সার্চ ইতিহাস থেকে মুছুন': 'Remove {term} from search history',
+  '"{query}" এর সাথে মিলে এমন কোনো পণ্য পাওয়া যায়নি।':
+    'No products found matching "{query}".',
+  'এই ফিল্টার অনুযায়ী কোনো পণ্য পাওয়া যায়নি।':
+    'No products found for these filters.',
+  'বানান ঠিক আছে কিনা দেখুন অথবা অন্য শব্দ দিয়ে খুঁজুন।':
+    'Check the spelling or try another word.',
+  '{price} থেকে': 'From {price}',
+  '{price} পর্যন্ত': 'Up to {price}',
+  '"{query}" এর ফলাফল': '"{query}" Results',
+  '{name}, {price}। পণ্যের বিস্তারিত খুলুন।': '{name}, {price}. Open product details.',
+  'বাজারদর লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।':
+    'Could not load market prices. Check your internet connection and try again.',
+  'সার্ভার থেকে {status} কোড পাওয়া গেছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।':
+    'The server returned code {status}. Please try again later.',
+  'সার্ভার থেকে সঠিক ডেটা পাওয়া যায়নি। আবার চেষ্টা করুন।':
+    'Correct data could not be fetched from the server. Please try again.',
+  'সার্ভারে পৌঁছাতে বেশি সময় লাগছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।':
+    'It took longer than expected to reach the server. Check your internet connection and try again.',
+  'ইন্টারনেট সংযোগ পাওয়া যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।':
+    'Internet connection not found. Please check and try again.',
+  'ক্যাটাগরির তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।':
+    'Category data could not be fetched correctly. Please try again.',
+  'পণ্যের তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।':
+    'Product data could not be fetched correctly. Please try again.',
+  'ক্যাটাগরির নাম পাওয়া যায়নি। আবার চেষ্টা করুন।':
+    'Category name could not be fetched. Please try again.',
+  'পণ্যটি পাওয়া যায়নি।': 'Product not found.',
+  'পণ্যের তালিকা': 'Product list',
+  'পণ্যের তথ্য লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।':
+    'Could not load product data. Check your internet connection and try again.',
+  'আমার বাজার তালিকা': 'My shopping list',
+  'মোট হিসাব': 'Total',
+  'সাশ্রয়': 'Saved',
+  'ডেভেলপার: অনবোর্ডিং রিসেট': 'Developer: Reset onboarding',
+  'ডেভেলপার: অনবোর্ডিং আবার দেখুন': 'Developer: Replay onboarding',
   /* ------------------------------ Favorites ------------------------------ */
   'আমার পছন্দের পণ্য': 'My favorite products',
   'দাম বদলালেও আপনার পছন্দের পণ্য এখানেই থাকবে':
@@ -208,6 +282,12 @@ export const en = {
   'প্রকল্পের সোর্স কোড': 'Project source code',
   'এই অ্যাপে কোনো অ্যাকাউন্ট বা ব্যক্তিগত তথ্য প্রয়োজন হয় না।':
     'This app does not require an account or personal information.',
+  'অ্যাপটি কোনো অ্যাকাউন্ট, লোকেশন বা ব্যক্তিগত তথ্য সংগ্রহ করে না। পছন্দের তালিকা, সার্চ ইতিহাস ও থিম পছন্দ শুধু আপনার ডিভাইসে থাকে।':
+    'The app does not collect accounts, location, or personal data. Favorites, search history, and theme preferences stay on your device.',
+  'অ্যাপটি কোনো লগইন, ব্যক্তিগত প্রোফাইল বা লোকেশন সংগ্রহ করে না। পছন্দের পণ্য, সার্চ ইতিহাস ও থিম পছন্দ শুধু আপনার ডিভাইসে সংরক্ষিত থাকে। এই তথ্য কোনো সার্ভারে পাঠানো হয় না।':
+    'The app does not collect logins, personal profiles, or location. This data is never sent to any server.',
+  'সংস্করণ {version}': 'Version {version}',
+  'prantodev1 · GitHub রিপোজিটরি': 'prantodev1 · GitHub Repository',
 
   /* ------------------------------ Settings ------------------------------- */
   'থিম': 'Theme',
@@ -319,5 +399,18 @@ export const en = {
   'নিরাপদ সেশন': 'Secure session',
   'টোকেন শুধু ডিভাইসের সুরক্ষিত স্টোরেজে রাখা হয়।':
     'Your token is stored only in the device secure storage.',
+  'লগইন হচ্ছে...': 'Logging in...',
+  'রেজিস্ট্রেশন হচ্ছে...': 'Registering...',
+  'লগআউট হচ্ছে...': 'Logging out...',
+  'সেশন যাচাই হচ্ছে...': 'Verifying your session...',
+  'ভুল ইমেইল বা পাসওয়ার্ড': 'Incorrect email or password',
+  'এই ইমেইলে আগেই অ্যাকাউন্ট আছে': 'An account with this email already exists',
+  'অ্যাকাউন্টে সমস্যা হয়েছে। আবার চেষ্টা করুন।':
+    'There was a problem with the account. Please try again.',
+  'আপনার অ্যাকাউন্ট': 'Your account',
+  'সব ফিল্ড পূরণ করুন': 'Please fill in all fields',
+  'সার্ভার সাময়িকভাবে পাওয়া যাচ্ছে না। পরে আবার চেষ্টা করুন।':
+    'Server is temporarily unavailable. Please try again later.',
+  'সার্ভার থেকে সঠিক তথ্য পাওয়া যায়নি। আবার চেষ্টা করুন।':
+    'Could not get correct data from the server. Please try again.',
 };
-/* eslint-enable max-len */
