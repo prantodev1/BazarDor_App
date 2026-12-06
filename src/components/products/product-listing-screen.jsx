@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ScreenHeader } from '@/components/navigation/screen-header';
 import { AppText } from '@/components/ui';
 import { useProductList } from '@/hooks/use-products';
+import { useTranslation } from '@/i18n';
 import { formatCount } from '@/lib/format';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
@@ -25,6 +26,7 @@ export function ProductListingScreen({
   categoryIcon,
 }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const router = useRouter();
 
   const { status, data, error, errorCode, refreshing, refresh, retry } =
@@ -64,7 +66,7 @@ export function ProductListingScreen({
 
   return (
     <SafeAreaView
-      edges={['top', 'left', 'right']}
+      edges={['top', 'left', 'right', 'bottom']}
       style={[styles.safeArea, { backgroundColor: theme.colors.background }]}>
       <ScreenHeader title={title} onBack={handleBack} />
 
@@ -78,7 +80,7 @@ export function ProductListingScreen({
             },
           ]}>
           <AppText variant="bodySmall" color="textSecondary">
-            মোট {formatCount(products.length)}টি পণ্য
+            {t('মোট {count}টি পণ্য', { count: formatCount(products.length) })}
           </AppText>
         </View>
       ) : null}

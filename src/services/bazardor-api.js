@@ -11,7 +11,8 @@
  * Keep this file free of React so it can be tested/reused independently.
  */
 
-import { toBengaliDigits } from '@/lib/format';
+import { t } from '@/i18n/translate';
+import { formatCount } from '@/lib/format';
 
 export const DEFAULT_API_BASE_URL =
   'https://openapi.programming-hero.com/api/bazardor';
@@ -21,8 +22,14 @@ const configuredBaseUrl =
     ? process.env?.EXPO_PUBLIC_BAZARDOR_API_URL
     : undefined;
 
+const candidateBaseUrl = configuredBaseUrl?.trim();
+
+// A malformed/relative override would break every request, so only accept an
+// absolute HTTP(S) URL and otherwise fall back to the verified live API.
 export const API_BASE_URL = (
-  configuredBaseUrl?.trim() || DEFAULT_API_BASE_URL
+  candidateBaseUrl && /^https?:\/\//i.test(candidateBaseUrl)
+    ? candidateBaseUrl
+    : DEFAULT_API_BASE_URL
 ).replace(/\/+$/, '');
 
 const REQUEST_TIMEOUT_MS = 15000;
@@ -78,7 +85,9 @@ async function requestJson(path, { signal, timeoutMs = REQUEST_TIMEOUT_MS } = {}
 
     if (!response.ok) {
       throw new BazarDorApiError(
-        `সার্ভার থেকে ${toBengaliDigits(response.status)} কোড পাওয়া গেছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।`,
+        t('সার্ভার থেকে {status} কোড পাওয়া গেছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।', {
+          status: formatCount(response.status),
+        }),
         { status: response.status }
       );
     }
@@ -87,7 +96,7 @@ async function requestJson(path, { signal, timeoutMs = REQUEST_TIMEOUT_MS } = {}
       return await response.json();
     } catch (error) {
       throw new BazarDorApiError(
-        'সার্ভার থেকে সঠিক ডেটা পাওয়া যায়নি। আবার চেষ্টা করুন।',
+        t('সার্ভার থেকে সঠিক ডেটা পাওয়া যায়নি। আবার চেষ্টা করুন।'),
         { cause: error }
       );
     }
@@ -102,13 +111,17 @@ async function requestJson(path, { signal, timeoutMs = REQUEST_TIMEOUT_MS } = {}
 
     if (timedOut) {
       throw new BazarDorApiError(
-        'সার্ভারে পৌঁছাতে বেশি সময় লাগছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।',
+        t(
+          'সার্ভারে পৌঁছাতে বেশি সময় লাগছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।'
+        ),
         { cause: error }
       );
     }
 
     throw new BazarDorApiError(
-      'ইন্টারনেট সংযোগ পাওয়া যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।',
+      t(
+        'ইন্টারনেট সংযোগ পাওয়া যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।'
+      ),
       { cause: error }
     );
   } finally {
@@ -240,7 +253,7 @@ export async function fetchCategories({ signal } = {}) {
 
   if (!Array.isArray(payload)) {
     throw new BazarDorApiError(
-      'ক্যাটাগরির তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।'
+      t('ক্যাটাগরির তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।')
     );
   }
 
@@ -250,7 +263,7 @@ export async function fetchCategories({ signal } = {}) {
 function normalizeProductList(payload) {
   if (!Array.isArray(payload)) {
     throw new BazarDorApiError(
-      'পণ্যের তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।'
+      t('পণ্যের তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।')
     );
   }
 
@@ -274,7 +287,9 @@ export async function fetchProductsByCategory(category, { signal } = {}) {
   const slug = typeof category === 'string' ? category.trim() : '';
 
   if (!slug) {
-    throw new BazarDorApiError('ক্যাটাগরির নাম পাওয়া যায়নি। আবার চেষ্টা করুন।');
+    throw new BazarDorApiError(
+      t('ক্যাটাগরির নাম পাওয়া যায়নি। আবার চেষ্টা করুন।')
+    );
   }
 
   const payload = await requestJson(
@@ -294,7 +309,9 @@ export async function fetchProductById(id, { signal } = {}) {
   const normalizedId = typeof id === 'string' ? id.trim() : id;
 
   if (normalizedId === null || normalizedId === undefined || normalizedId === '') {
-    throw new BazarDorApiError('পণ্যটি পাওয়া যায়নি।', { code: 'not_found' });
+    throw new BazarDorApiError(t('পণ্যটি পাওয়া যায়নি।'), {
+      code: 'not_found',
+    });
   }
 
   try {
@@ -306,14 +323,14 @@ export async function fetchProductById(id, { signal } = {}) {
 
     if (!product) {
       throw new BazarDorApiError(
-        'পণ্যের তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।'
+        t('পণ্যের তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।')
       );
     }
 
     return product;
   } catch (error) {
     if (error instanceof BazarDorApiError && error.status === 404) {
-      throw new BazarDorApiError('পণ্যটি পাওয়া যায়নি।', {
+      throw new BazarDorApiError(t('পণ্যটি পাওয়া যায়নি।'), {
         cause: error,
         code: 'not_found',
       });
@@ -331,7 +348,7 @@ export async function fetchCategoryBySlug(slug, { signal } = {}) {
   const normalizedSlug = typeof slug === 'string' ? slug.trim() : slug;
 
   if (!normalizedSlug) {
-    throw new BazarDorApiError('ক্যাটাগরিটি পাওয়া যায়নি।', {
+    throw new BazarDorApiError(t('ক্যাটাগরিটি পাওয়া যায়নি।'), {
       code: 'not_found',
     });
   }
@@ -345,14 +362,14 @@ export async function fetchCategoryBySlug(slug, { signal } = {}) {
 
     if (!category) {
       throw new BazarDorApiError(
-        'ক্যাটাগরির তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।'
+        t('ক্যাটাগরির তথ্য সঠিক ফরম্যাটে পাওয়া যায়নি। আবার চেষ্টা করুন।')
       );
     }
 
     return category;
   } catch (error) {
     if (error instanceof BazarDorApiError && error.status === 404) {
-      throw new BazarDorApiError('ক্যাটাগরিটি পাওয়া যায়নি।', {
+      throw new BazarDorApiError(t('ক্যাটাগরিটি পাওয়া যায়নি।'), {
         cause: error,
         code: 'not_found',
       });

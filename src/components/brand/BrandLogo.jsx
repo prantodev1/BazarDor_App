@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 /**
@@ -11,12 +12,13 @@ import { useAppTheme } from '@/providers/ThemeProvider';
  */
 export function BrandLogo({ size = 48, style, accessibilityLabel = 'বাজার দর লোগো' }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
 
   return (
     <View
       accessible
       accessibilityRole="image"
-      accessibilityLabel={accessibilityLabel}
+      accessibilityLabel={t(accessibilityLabel)}
       style={[
         styles.base,
         {

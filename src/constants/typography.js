@@ -97,3 +97,32 @@ export const typography = {
     lineHeight: lineHeights.price,
   },
 };
+
+/**
+ * English typography.
+ *
+ * Noto Sans Bengali ships a complete Latin set that pairs with the Bengali
+ * glyphs, so the same local font is used for both languages (no extra download
+ * and no missing-glyph fallback for real Bengali product names shown while the
+ * UI is in English). Latin text needs less vertical room, so only the line
+ * heights change.
+ */
+export const englishLineHeights = {
+  display: 38,
+  heading1: 34,
+  heading2: 30,
+  heading3: 26,
+  bodyLarge: 22,
+  bodyMedium: 20,
+  bodySmall: 18,
+  caption: 16,
+  button: 22,
+  price: 34,
+};
+
+export const englishTypography = Object.fromEntries(
+  Object.entries(typography).map(([key, value]) => [
+    key,
+    { ...value, lineHeight: englishLineHeights[key] ?? value.lineHeight },
+  ])
+);

@@ -10,8 +10,10 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ScreenHeader } from '@/components/navigation/screen-header';
+import { FavoriteButton } from '@/components/favorites/favorite-button';
 import { AppCard, AppText, LoadingIndicator } from '@/components/ui';
 import { useProductDetails } from '@/hooks/use-products';
+import { useTranslation } from '@/i18n';
 import {
   formatPrice,
   formatUnitLabel,
@@ -44,6 +46,7 @@ function hasValue(value) {
  */
 export function ProductDetails({ productId }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const router = useRouter();
 
   const {
@@ -64,12 +67,26 @@ export function ProductDetails({ productId }) {
     }
   }, [router]);
 
-  const header = <ScreenHeader title="পণ্যের বিস্তারিত" onBack={handleBack} />;
+  const header = (
+    <ScreenHeader
+      title="পণ্যের বিস্তারিত"
+      onBack={handleBack}
+      right={
+        product ? (
+          <FavoriteButton
+            productId={product.id}
+            productName={product.nameBn}
+            size="md"
+          />
+        ) : null
+      }
+    />
+  );
 
   if (status === 'loading') {
     return (
       <SafeAreaView
-        edges={['top', 'left', 'right']}
+        edges={['top', 'left', 'right', 'bottom']}
         style={[styles.safeArea, { backgroundColor: theme.colors.background }]}>
         {header}
         <LoadingIndicator fullScreen label="পণ্য লোড হচ্ছে..." />
@@ -80,7 +97,7 @@ export function ProductDetails({ productId }) {
   if (status === 'error') {
     return (
       <SafeAreaView
-        edges={['top', 'left', 'right']}
+        edges={['top', 'left', 'right', 'bottom']}
         style={[styles.safeArea, { backgroundColor: theme.colors.background }]}>
         {header}
         {errorCode === 'not_found' ? (
@@ -100,7 +117,7 @@ export function ProductDetails({ productId }) {
   if (!product) {
     return (
       <SafeAreaView
-        edges={['top', 'left', 'right']}
+        edges={['top', 'left', 'right', 'bottom']}
         style={[styles.safeArea, { backgroundColor: theme.colors.background }]}>
         {header}
         <ProductNotFoundState
@@ -122,7 +139,7 @@ export function ProductDetails({ productId }) {
 
   return (
     <SafeAreaView
-      edges={['top', 'left', 'right']}
+      edges={['top', 'left', 'right', 'bottom']}
       style={[styles.safeArea, { backgroundColor: theme.colors.background }]}>
       {header}
 
@@ -156,7 +173,7 @@ export function ProductDetails({ productId }) {
             height={132}
             emojiSize={68}
             backgroundColor={theme.colors.primaryLight}
-            accessibilityLabel={`${product.nameBn} এর ছবি`}
+            accessibilityLabel={t('{name} এর ছবি', { name: product.nameBn })}
           />
 
           <AppText
@@ -307,7 +324,7 @@ export function ProductDetails({ productId }) {
                   ]}>
                   <View style={styles.marketName}>
                     <AppText variant="bodyMedium" color="textPrimary">
-                      {market.market ?? 'বাজার'}
+                      {market.market ?? t('অজানা বাজার')}
                     </AppText>
                     {market.division ? (
                       <AppText variant="caption" color="textMuted">

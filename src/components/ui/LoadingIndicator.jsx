@@ -1,5 +1,6 @@
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 import { AppText } from './AppText';
@@ -19,11 +20,12 @@ export function LoadingIndicator({
   ...rest
 }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
 
   return (
     <View
       accessibilityRole="progressbar"
-      accessibilityLabel={label ?? 'লোড হচ্ছে'}
+      accessibilityLabel={t(label ?? 'লোড হচ্ছে')}
       style={[fullScreen ? styles.fullScreen : styles.inline, style]}
       {...rest}>
       <ActivityIndicator

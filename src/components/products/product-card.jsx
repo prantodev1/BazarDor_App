@@ -1,6 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { FavoriteButton } from '@/components/favorites/favorite-button';
 import { AppCard, AppText } from '@/components/ui';
+import { useTranslation } from '@/i18n';
 import {
   formatChangePhrase,
   formatPrice,
@@ -25,21 +27,32 @@ export function ProductCard({
   onPress,
   variant = 'grid',
   style,
+  showFavorite = true,
 }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const isCompact = variant === 'compact';
   const unitLabel = formatUnitLabel(product.unit);
   const hasPrice = product.today !== null && product.today !== undefined;
-  const priceLabel = hasPrice ? formatPrice(product.today) : 'দাম পাওয়া যায়নি';
+  const priceLabel = hasPrice
+    ? formatPrice(product.today)
+    : t('দাম পাওয়া যায়নি');
   const previousLabel =
     product.yesterday !== null && product.yesterday !== undefined
       ? formatPrice(product.yesterday)
       : null;
   const changePhrase = formatChangePhrase(product.change);
+  const priceWithUnit = unitLabel ? `${priceLabel} ${unitLabel}` : priceLabel;
+  const previousText = previousLabel
+    ? `, ${t('আগের দাম {price}', { price: previousLabel })}`
+    : '';
 
-  const accessibilityLabel = `${product.nameBn}, ${priceLabel}${
-    unitLabel ? ` ${unitLabel}` : ''
-  }${previousLabel ? `, আগের দাম ${previousLabel}` : ''}। ${changePhrase}।`;
+  const accessibilityLabel = t('{name}, {price}{previous}। {change}।', {
+    name: product.nameBn,
+    price: priceWithUnit,
+    previous: previousText,
+    change: changePhrase,
+  });
 
   const card = (
     <AppCard
@@ -55,7 +68,19 @@ export function ProductCard({
             height={46}
             emojiSize={24}
           />
-          <PriceChangeBadge change={product.change} />
+          <View style={[styles.compactActions, { gap: theme.spacing.xs }]}>
+            <PriceChangeBadge
+              change={product.change}
+              style={{ flexShrink: 1 }}
+            />
+            {showFavorite && product.id !== null && product.id !== undefined ? (
+              <FavoriteButton
+                productId={product.id}
+                productName={product.nameBn}
+                size="sm"
+              />
+            ) : null}
+          </View>
         </View>
       ) : (
         <View style={styles.imageWrap}>
@@ -72,6 +97,19 @@ export function ProductCard({
           </View>
         </View>
       )}
+
+      {!isCompact &&
+      showFavorite &&
+      product.id !== null &&
+      product.id !== undefined ? (
+        <View style={styles.favoriteOverlay}>
+          <FavoriteButton
+            productId={product.id}
+            productName={product.nameBn}
+            size="sm"
+          />
+        </View>
+      ) : null}
 
       <View
         style={{
@@ -132,7 +170,7 @@ export function ProductCard({
             color="textMuted"
             numberOfLines={1}
             style={{ marginTop: 4 }}>
-            আগের দাম {previousLabel}
+            {t('আগের দাম {price}', { price: previousLabel })}
           </AppText>
         ) : null}
       </View>
@@ -153,7 +191,7 @@ export function ProductCard({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      accessibilityHint="পণ্যের বিস্তারিত দেখতে খুলুন"
+      accessibilityHint={t('পণ্যের বিস্তারিত দেখতে খুলুন')}
       onPress={onPress}
       style={({ pressed }) => [
         ...wrapperStyle,
@@ -191,9 +229,22 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 6,
   },
+  compactActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    flexShrink: 1,
+    minWidth: 0,
+  },
   imageWrap: {
     position: 'relative',
     width: '100%',
+  },
+  favoriteOverlay: {
+    position: 'absolute',
+    top: 8,
+    left: 8,
+    zIndex: 3,
   },
   badgeOverlay: {
     position: 'absolute',

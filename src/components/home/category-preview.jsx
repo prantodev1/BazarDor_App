@@ -1,6 +1,7 @@
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppText } from '@/components/ui';
+import { useTranslation } from '@/i18n';
 import { formatCount } from '@/lib/format';
 import { getCategoryProductCounts } from '@/lib/market';
 import { useAppTheme } from '@/providers/ThemeProvider';
@@ -65,13 +66,17 @@ export function CategoryPreview({
 
 function CategoryItem({ category, count, onPress }) {
   const { theme } = useAppTheme();
-  const countLabel = count > 0 ? `${formatCount(count)}টি পণ্য` : 'পণ্য নেই';
+  const { t } = useTranslation();
+  const countLabel =
+    count > 0
+      ? t('{count}টি পণ্য', { count: formatCount(count) })
+      : t('পণ্য নেই');
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${category.nameBn} ক্যাটাগরি, ${countLabel}`}
-      accessibilityHint="ক্যাটাগরির পণ্যের তালিকা দেখতে খুলুন"
+      accessibilityLabel={`${t('{name} ক্যাটাগরি', { name: category.nameBn })}, ${countLabel}`}
+      accessibilityHint={t('ক্যাটাগরির পণ্যের তালিকা দেখতে খুলুন')}
       onPress={onPress}
       style={({ pressed }) => [
         styles.card,

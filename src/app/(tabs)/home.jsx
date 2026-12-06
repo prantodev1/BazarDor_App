@@ -46,7 +46,6 @@ export default function HomeScreen() {
   } = useHomeData();
 
   const [query, setQuery] = useState('');
-  const [notice, setNotice] = useState(null);
 
   const essentialProducts = useMemo(
     () => pickEssentialProducts(products, categories, 8),
@@ -56,10 +55,11 @@ export default function HomeScreen() {
   const handleSearchSubmit = useCallback(() => {
     const trimmed = query.trim();
 
-    setNotice(
+    setQuery('');
+    router.push(
       trimmed
-        ? `"${trimmed}" লিখে সার্চ করার সুবিধা পরবর্তী ফেজে আসছে।`
-        : 'পণ্য খোঁজার সুবিধা পরবর্তী ফেজে আসছে।'
+        ? { pathname: '/search', params: { q: trimmed } }
+        : '/search'
     );
   }, [query]);
 
@@ -129,14 +129,6 @@ export default function HomeScreen() {
           onChangeText={setQuery}
           onSubmit={handleSearchSubmit}
         />
-
-        {notice ? (
-          <InlineNotice
-            message={notice}
-            onDismiss={() => setNotice(null)}
-            style={noticeStyle}
-          />
-        ) : null}
 
         {refreshError ? (
           <InlineNotice

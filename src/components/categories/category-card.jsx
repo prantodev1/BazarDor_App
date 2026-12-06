@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppText } from '@/components/ui';
+import { useTranslation } from '@/i18n';
 import { formatCount } from '@/lib/format';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
@@ -12,21 +13,22 @@ import { useAppTheme } from '@/providers/ThemeProvider';
  */
 export function CategoryCard({ category, productCount, onPress, style }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
 
   const hasCount = Number.isFinite(productCount) && productCount >= 0;
   const countLabel = hasCount
     ? productCount > 0
-      ? `${formatCount(productCount)}টি পণ্য`
-      : 'পণ্য নেই'
+      ? t('{count}টি পণ্য', { count: formatCount(productCount) })
+      : t('পণ্য নেই')
     : null;
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${category.nameBn} ক্যাটাগরি${
+      accessibilityLabel={`${t('{name} ক্যাটাগরি', { name: category.nameBn })}${
         countLabel ? `, ${countLabel}` : ''
       }`}
-      accessibilityHint="এই ক্যাটাগরির পণ্যের তালিকা দেখতে খুলুন"
+      accessibilityHint={t('এই ক্যাটাগরির পণ্যের তালিকা দেখতে খুলুন')}
       onPress={onPress}
       style={({ pressed }) => [
         style,

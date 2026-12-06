@@ -10,6 +10,8 @@ import { useEffect, useMemo } from 'react';
 
 import { darkColors, lightColors } from '@/constants/colors';
 import { useAppFonts } from '@/hooks/use-app-fonts';
+import { LanguageProvider } from '@/i18n';
+import { FavoritesProvider } from '@/providers/FavoritesProvider';
 import { AppThemeProvider, useAppTheme } from '@/providers/ThemeProvider';
 
 SplashScreen.preventAutoHideAsync();
@@ -31,6 +33,14 @@ export default function RootLayout() {
     }
   }, [fontError]);
 
+  // Deep links can start outside the `/` splash gate, so the native splash is
+  // handed off here once fonts are ready (the gate's BrandSplash also calls it).
+  useEffect(() => {
+    if (fontsLoaded || fontError) {
+      SplashScreen.hideAsync().catch(() => {});
+    }
+  }, [fontsLoaded, fontError]);
+
   // Keep the native splash visible until the fonts are ready. On error we
   // continue with the platform fallback font instead of blocking the app.
   if (!fontsLoaded && !fontError) {
@@ -38,9 +48,13 @@ export default function RootLayout() {
   }
 
   return (
-    <AppThemeProvider initialMode="light">
-      <RootNavigation />
-    </AppThemeProvider>
+    <LanguageProvider>
+      <AppThemeProvider initialMode="light">
+        <FavoritesProvider>
+          <RootNavigation />
+        </FavoritesProvider>
+      </AppThemeProvider>
+    </LanguageProvider>
   );
 }
 
@@ -67,7 +81,7 @@ function RootNavigation() {
 
   return (
     <NavigationThemeProvider value={navigationTheme}>
-      <StatusBar style="dark" />
+      <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
 
       <Stack
         screenOptions={{
@@ -78,6 +92,10 @@ function RootNavigation() {
         <Stack.Screen name="onboarding" options={{ animation: 'fade' }} />
         <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
         <Stack.Screen
+          name="search"
+          options={{ animation: 'slide_from_right' }}
+        />
+        <Stack.Screen
           name="category/[id]"
           options={{ animation: 'slide_from_right' }}
         />
@@ -87,6 +105,14 @@ function RootNavigation() {
         />
         <Stack.Screen
           name="product/[id]"
+          options={{ animation: 'slide_from_right' }}
+        />
+        <Stack.Screen
+          name="settings"
+          options={{ animation: 'slide_from_right' }}
+        />
+        <Stack.Screen
+          name="about"
           options={{ animation: 'slide_from_right' }}
         />
       </Stack>

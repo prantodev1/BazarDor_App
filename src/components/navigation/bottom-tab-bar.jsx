@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui';
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 /**
@@ -56,6 +57,7 @@ export function BottomTabButton({
   ...props
 }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const { style: incomingStyle, ...rest } = props;
   const tintColor = isFocused ? theme.colors.primary : theme.colors.textMuted;
 
@@ -64,7 +66,7 @@ export function BottomTabButton({
       ref={ref}
       {...rest}
       accessibilityRole="tab"
-      accessibilityLabel={label}
+      accessibilityLabel={t(label)}
       accessibilityState={{ selected: isFocused }}
       aria-selected={isFocused}
       style={({ pressed }) => [

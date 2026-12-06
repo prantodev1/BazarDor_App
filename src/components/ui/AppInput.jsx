@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 import { AppText } from './AppText';
@@ -29,8 +30,17 @@ export function AppInput({
   ...rest
 }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const [focused, setFocused] = useState(false);
   const hasError = Boolean(error);
+  const localizedLabel = typeof label === 'string' ? t(label) : label;
+  const localizedPlaceholder =
+    typeof placeholder === 'string' ? t(placeholder) : placeholder;
+  const localizedError = typeof error === 'string' ? t(error) : error;
+  const localizedAccessibilityLabel =
+    typeof accessibilityLabel === 'string'
+      ? t(accessibilityLabel)
+      : accessibilityLabel;
 
   const borderColor = hasError
     ? theme.colors.error
@@ -50,12 +60,12 @@ export function AppInput({
 
   return (
     <View style={[styles.container, style]}>
-      {label ? (
+      {localizedLabel ? (
         <AppText
           variant="bodySmall"
           color={hasError ? 'error' : 'textSecondary'}
           style={[styles.label, { marginBottom: theme.spacing.xs + 2 }]}>
-          {label}
+          {localizedLabel}
         </AppText>
       ) : null}
 
@@ -81,13 +91,13 @@ export function AppInput({
         <TextInput
           value={value}
           onChangeText={onChangeText}
-          placeholder={placeholder}
+          placeholder={localizedPlaceholder}
           placeholderTextColor={theme.colors.textMuted}
           editable={!disabled}
           multiline={multiline}
           selectionColor={theme.colors.primary}
           cursorColor={theme.colors.primary}
-          accessibilityLabel={accessibilityLabel ?? label ?? placeholder}
+          accessibilityLabel={localizedAccessibilityLabel ?? localizedLabel ?? localizedPlaceholder}
           accessibilityState={{ disabled }}
           onFocus={handleFocus}
           onBlur={handleBlur}
@@ -116,7 +126,7 @@ export function AppInput({
           color="error"
           style={[styles.error, { marginTop: theme.spacing.xs + 2 }]}
           accessibilityLiveRegion="polite">
-          {error}
+          {localizedError}
         </AppText>
       ) : null}
     </View>

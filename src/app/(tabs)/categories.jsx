@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { CategoryGrid } from '@/components/categories';
 import { AppText } from '@/components/ui';
 import { useCatalogData } from '@/hooks/use-catalog-data';
+import { useTranslation } from '@/i18n';
 import { formatCount } from '@/lib/format';
 import { getCategoryProductCounts } from '@/lib/market';
 import { useAppTheme } from '@/providers/ThemeProvider';
@@ -20,6 +21,7 @@ import { useAppTheme } from '@/providers/ThemeProvider';
  */
 export default function CategoriesScreen() {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const { width } = useWindowDimensions();
   const {
     status,
@@ -77,7 +79,9 @@ export default function CategoriesScreen() {
               variant="caption"
               color="textMuted"
               style={{ marginTop: theme.spacing.sm }}>
-              {formatCount(categories.length)}টি ক্যাটাগরি
+              {t('{count}টি ক্যাটাগরি', {
+                count: formatCount(categories.length),
+              })}
             </AppText>
           ) : null}
         </View>

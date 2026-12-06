@@ -7,6 +7,7 @@ import { BrandLogo } from '@/components/brand/BrandLogo';
 import { OnboardingIllustration } from '@/components/onboarding/OnboardingIllustration';
 import { AppButton, AppText } from '@/components/ui';
 import { onboardingSlides } from '@/constants/onboarding';
+import { useTranslation } from '@/i18n';
 import { completeOnboarding } from '@/lib/onboarding-storage';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
@@ -21,6 +22,7 @@ const SLIDE_COUNT = onboardingSlides.length;
  */
 export default function OnboardingScreen() {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const { width } = useWindowDimensions();
 
   const scrollRef = useRef(null);
@@ -176,7 +178,10 @@ export default function OnboardingScreen() {
                 key={slide.id}
                 onPress={() => goToSlide(dotIndex)}
                 accessibilityRole="button"
-                accessibilityLabel={`স্লাইড ${dotIndex + 1}: ${slide.eyebrow}`}
+                accessibilityLabel={t('স্লাইড {index}: {eyebrow}', {
+                  index: dotIndex + 1,
+                  eyebrow: t(slide.eyebrow),
+                })}
                 accessibilityState={{ selected: active }}
                 hitSlop={10}
                 style={styles.dotButton}>

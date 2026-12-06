@@ -1,5 +1,6 @@
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 import { AppText } from './AppText';
@@ -33,22 +34,25 @@ export function AppButton({
   ...rest
 }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const isDisabled = disabled || loading;
   const content = label ?? children;
   const variantStyles = getVariantStyles(theme, variant);
   const indicatorColor =
     variant === 'primary' ? theme.colors.textInverse : theme.colors.primary;
+  const resolvedAccessibilityLabel =
+    typeof accessibilityLabel === 'string' ? t(accessibilityLabel) : accessibilityLabel;
   const textLabel =
     typeof content === 'string'
-      ? content
+      ? t(content)
       : typeof accessibilityLabel === 'string'
-        ? accessibilityLabel
+        ? resolvedAccessibilityLabel
         : undefined;
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? textLabel}
+      accessibilityLabel={resolvedAccessibilityLabel ?? textLabel}
       accessibilityState={{ disabled: isDisabled, busy: loading }}
       disabled={isDisabled}
       onPress={isDisabled ? undefined : onPress}

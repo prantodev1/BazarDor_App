@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { t } from '@/i18n/translate';
 import { BazarDorApiError, fetchCatalogData } from '@/services/bazardor-api';
 
 const initialState = {
@@ -10,9 +11,6 @@ const initialState = {
   refreshError: null,
   fetchedAt: null,
 };
-
-const FALLBACK_ERROR_MESSAGE =
-  'বাজারদর লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
 
 /**
  * Loads the shared catalog (`/categories` + `/products`) used by Home and the
@@ -76,7 +74,9 @@ export function useCatalogData() {
       const message =
         error instanceof BazarDorApiError
           ? error.message
-          : FALLBACK_ERROR_MESSAGE;
+          : t(
+              'বাজারদর লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।'
+            );
 
       setState((current) => {
         if (mode === 'refresh' && current.status === 'success') {

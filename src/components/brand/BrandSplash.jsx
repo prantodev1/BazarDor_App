@@ -20,7 +20,7 @@ import { BrandLogo } from './BrandLogo';
  *   and `onFinish` is called so the gate can navigate.
  */
 export function BrandSplash({ ready = false, onFinish, minDuration = 1300 }) {
-  const { theme } = useAppTheme();
+  const { theme, mode } = useAppTheme();
 
   // Stable Animated values. `useState` is the React Compiler friendly way to
   // keep a mutable object for the lifetime of the component.
@@ -105,7 +105,7 @@ export function BrandSplash({ ready = false, onFinish, minDuration = 1300 }) {
   return (
     <Animated.View
       style={[styles.root, { backgroundColor: theme.colors.background, opacity: overlayOpacity }]}>
-      <StatusBar style="dark" />
+      <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
 
       <View
         pointerEvents="none"

@@ -2,6 +2,7 @@ import { SymbolView } from 'expo-symbols';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppText } from '@/components/ui';
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 /**
@@ -10,11 +11,12 @@ import { useAppTheme } from '@/providers/ThemeProvider';
  */
 export function BackButton({ onPress, label = 'ফিরে যান', style }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={t(label)}
       onPress={onPress}
       hitSlop={10}
       style={({ pressed }) => [

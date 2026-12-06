@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 const REMOTE_IMAGE = /^https?:\/\//i;
@@ -24,6 +25,7 @@ export function ProductImage({
   accessibilityLabel = 'পণ্যের ছবি',
 }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
   const [failedUrl, setFailedUrl] = useState(null);
 
   const isRemote = typeof image === 'string' && REMOTE_IMAGE.test(image);
@@ -48,7 +50,7 @@ export function ProductImage({
           source={{ uri: image }}
           style={StyleSheet.absoluteFill}
           contentFit="contain"
-          accessibilityLabel={accessibilityLabel}
+          accessibilityLabel={t(accessibilityLabel)}
           onError={() => setFailedUrl(image)}
         />
       ) : (

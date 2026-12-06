@@ -1,17 +1,19 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppInput } from '@/components/ui';
+import { useTranslation } from '@/i18n';
 import { useAppTheme } from '@/providers/ThemeProvider';
 
 /**
  * HomeSearchBar
  *
- * Prominent search field prepared for Phase 07. It only manages the text and
- * the clear action; submitting shows an honest "coming later" note in the Home
- * screen instead of navigating to a non-existent search route.
+ * Prominent search field. Submitting navigates to the Phase 07 `/search`
+ * screen (with the typed term when present); clearing only resets the local
+ * text field.
  */
 export function HomeSearchBar({ value, onChangeText, onSubmit }) {
   const { theme } = useAppTheme();
+  const { t } = useTranslation();
 
   const handleClear = () => {
     onChangeText?.('');
@@ -44,7 +46,7 @@ export function HomeSearchBar({ value, onChangeText, onSubmit }) {
           value ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="সার্চ বাতিল করুন"
+              accessibilityLabel={t('সার্চ বাতিল করুন')}
               onPress={handleClear}
               hitSlop={10}
               style={({ pressed }) => [
